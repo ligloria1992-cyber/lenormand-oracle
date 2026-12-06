@@ -67,27 +67,32 @@
   function scoreChineseVoice(v) {
     const lang = (v.lang || "").toLowerCase();
     const name = (v.name || "").toLowerCase();
-    let score = 0;
 
+    if (name.includes("danny") || name.includes("daniel")) return -1;
+
+    let score = 0;
     if (lang.includes("zh-hk") || lang.includes("yue")) score += 100;
     else if (lang.includes("zh-tw")) score += 70;
     else if (lang.includes("zh")) score += 40;
     else return -1;
 
-    // Strongly prefer neural / natural / online voices over robotic local SAPI voices
+    if (name.includes("tracy")) score += 80;
     if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 50;
-    if (name.includes("hiumaan") || name.includes("hiugaai") || name.includes("wanlung")) score += 30;
+    if (name.includes("hiumaan") || name.includes("hiugaai")) score += 30;
     if (name.includes("google")) score += 25;
     return score;
   }
 
   function getChineseVoices() {
     if (!global.speechSynthesis) return [];
-    return (global.speechSynthesis.getVoices() || [])
+    const ranked = (global.speechSynthesis.getVoices() || [])
       .map((v) => ({ voice: v, score: scoreChineseVoice(v) }))
       .filter((item) => item.score >= 0)
       .sort((a, b) => b.score - a.score)
       .map((item) => item.voice);
+
+    const tracyOnly = ranked.filter((v) => (v.name || "").toLowerCase().includes("tracy"));
+    return tracyOnly.length > 0 ? tracyOnly : ranked;
   }
 
   function splitSpeechChunks(text) {
