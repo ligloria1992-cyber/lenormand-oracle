@@ -2385,3 +2385,61 @@ button:disabled {
     height: 180px;
   }
 }
+
+/* Gemini AI Reading Status Bar */
+.ai-reading-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0.85rem;
+}
+
+.ai-reading-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(154, 116, 48, 0.12);
+  color: #6b4e16;
+  border: 1px solid rgba(154, 116, 48, 0.32);
+}
+
+.ai-reading-pill.is-loading {
+  background: rgba(31, 45, 74, 0.08);
+  color: #24385c;
+  border-color: rgba(31, 45, 74, 0.25);
+  animation: aiPulse 1.5s ease-in-out infinite;
+}
+
+.ai-reading-pill.is-gemini {
+  background: linear-gradient(135deg, rgba(180, 138, 60, 0.2), rgba(212, 175, 95, 0.14));
+  color: #5a3f0e;
+  border-color: rgba(180, 138, 60, 0.55);
+}
+
+.btn-ai-refresh {
+  background: transparent;
+  border: 1px solid rgba(124, 92, 34, 0.4);
+  color: #6b4e16;
+  border-radius: 999px;
+  padding: 0.26rem 0.75rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ai-refresh:hover {
+  background: rgba(154, 116, 48, 0.14);
+  border-color: #8c6621;
+}
+
+@keyframes aiPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}

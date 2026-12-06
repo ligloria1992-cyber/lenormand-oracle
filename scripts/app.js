@@ -68,7 +68,9 @@
     polarityFilter: "all",
     suitFilter: "all",
     activeModalCardId: null,
-    lastFocusedBeforeModal: null
+    lastFocusedBeforeModal: null,
+    aiReading: null,
+    aiRequestSeq: 0
   };
 
   const els = {
@@ -112,6 +114,9 @@
 
     analysisPanel: document.getElementById("reading-analysis"),
     analysisQuestionEcho: document.getElementById("analysis-question-echo"),
+    aiReadingBar: document.getElementById("ai-reading-bar"),
+    aiReadingStatus: document.getElementById("ai-reading-status"),
+    btnRetryAi: document.getElementById("btn-retry-ai"),
     analysisBreakdown: document.getElementById("analysis-cards-breakdown"),
     analysisPairingsBox: document.getElementById("analysis-pairings"),
     analysisPairingsList: document.getElementById("analysis-pairings-list"),
@@ -756,17 +761,12 @@
 
       const qAnswer = document.createElement("p");
       qAnswer.className = "breakdown-question-answer";
-      qAnswer.textContent = oracle.explainCardInQuestion(
-        card,
-        idx,
-        state.spreadCount,
-        qCtx,
-        state.drawnCards
-      );
+      const activeData = getActiveReadingData(qCtx);
+      qAnswer.textContent = activeData.getCardExplanation(card, idx);
 
       const adv = document.createElement("p");
       adv.className = "breakdown-advice";
-      adv.textContent = `行動建議：${oracle.getCardAdvice(card, qCtx)}`;
+      adv.textContent = `行動建議：${activeData.getCardAdvice(card, idx)}`;
 
       body.append(meta, title, qAnswer, adv);
       li.append(thumbWrap, body);
@@ -774,16 +774,48 @@
     });
   }
 
-  function renderReadingAnalysis() {
-    const positions = SPREAD_POSITIONS[state.spreadCount];
-    const questionText = els.questionInput.value.trim();
-    const qCtx = oracle.parseQuestion(questionText);
-
-    els.analysisQuestionEcho.textContent = questionText
-      ? `提問：「${questionText}」（焦點領域：${qCtx.topicLabel}）`
-      : "未填寫指定問題・以目前整體能量作為指引";
+  function getActiveReadingData(qCtx) {
+    const ai = state.aiReading;
+    if (ai && ai.headline && ai.story) {
+      const cardEntries = Array.isArray(ai.cards) ? ai.cards : [];
+      return {
+        isGemini: true,
+        verdict: {
+          points: Array.isArray(ai.points) && ai.points.length > 0 ? ai.points : [ai.headline],
+          headline: ai.headline,
+          body: ai.story
+        },
+        pairInsights: Array.isArray(ai.pairings) ? ai.pairings : [],
+        getCardExplanation: (card, idx) => {
+          const hit = cardEntries[idx] || cardEntries.find((c) => Number(c.cardId) === card.id);
+          return hit && hit.interpretation
+            ? hit.interpretation
+            : oracle.explainCardInQuestion(card, idx, state.spreadCount, qCtx, state.drawnCards);
+        },
+        getCardAdvice: (card, idx) => {
+          const hit = cardEntries[idx] || cardEntries.find((c) => Number(c.cardId) === card.id);
+          return hit && hit.advice ? hit.advice : oracle.getCardAdvice(card, qCtx);
+        }
+      };
+    }
 
     const verdict = oracle.buildDirectVerdict(state.drawnCards, qCtx, interpretPair);
+    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
+    return {
+      isGemini: false,
+      verdict,
+      pairInsights,
+      getCardExplanation: (card, idx) =>
+        oracle.explainCardInQuestion(card, idx, state.spreadCount, qCtx, state.drawnCards),
+      getCardAdvice: (card) => oracle.getCardAdvice(card, qCtx)
+    };
+  }
+
+  function applyReadingToUI(qCtx) {
+    const positions = SPREAD_POSITIONS[state.spreadCount];
+    const activeData = getActiveReadingData(qCtx);
+    const { verdict, pairInsights } = activeData;
+
     els.analysisVerdictPoints.innerHTML = "";
     verdict.points.forEach((pt) => {
       const li = document.createElement("li");
@@ -817,26 +849,17 @@
 
       const qExplain = document.createElement("p");
       qExplain.className = "breakdown-question-answer";
-      qExplain.textContent = oracle.explainCardInQuestion(
-        card,
-        idx,
-        state.spreadCount,
-        qCtx,
-        state.drawnCards
-      );
+      qExplain.textContent = activeData.getCardExplanation(card, idx);
 
       const advice = document.createElement("p");
       advice.className = "breakdown-advice";
-      advice.textContent = `行動建議：${oracle.getCardAdvice(card, qCtx)}`;
+      advice.textContent = `行動建議：${activeData.getCardAdvice(card, idx)}`;
 
       item.append(head, title, kw, qExplain, advice);
       els.analysisBreakdown.appendChild(item);
     });
 
-    // Build Pair Combinations
     els.analysisPairingsList.innerHTML = "";
-    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
-
     if (pairInsights.length > 0) {
       els.analysisPairingsBox.hidden = false;
       pairInsights.forEach((line) => {
@@ -847,13 +870,97 @@
     } else {
       els.analysisPairingsBox.hidden = true;
     }
+  }
 
+  function setAiBadge(mode, text, showRetry) {
+    if (!els.aiReadingBar || !els.aiReadingStatus) return;
+    els.aiReadingBar.hidden = false;
+    els.aiReadingStatus.className = "ai-reading-pill";
+    if (mode === "loading") els.aiReadingStatus.classList.add("is-loading");
+    if (mode === "gemini") els.aiReadingStatus.classList.add("is-gemini");
+    els.aiReadingStatus.textContent = text;
+    if (els.btnRetryAi) {
+      els.btnRetryAi.hidden = !showRetry;
+    }
+  }
+
+  async function requestGeminiReading(qCtx) {
+    if (state.drawnCards.length === 0) return;
+    const reqId = ++state.aiRequestSeq;
+    const positions = SPREAD_POSITIONS[state.spreadCount];
+    setAiBadge("loading", "✦ Gemini 正在結合你的問題串聯解牌⋯", false);
+
+    try {
+      const res = await fetch("/api/interpret", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: qCtx.raw,
+          topicLabel: qCtx.topicLabel,
+          spreadCount: state.spreadCount,
+          cards: state.drawnCards.map((c, idx) => ({
+            id: c.id,
+            name: c.name,
+            polarityLabel: c.polarityLabel,
+            keywords: c.keywords,
+            timing: c.timing,
+            position: positions[idx] || `第 ${idx + 1} 位`
+          }))
+        })
+      });
+
+      if (reqId !== state.aiRequestSeq) return;
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        if (errData && errData.reason === "missing_key") {
+          setAiBadge("local", "✦ 即時白話解讀（可於 Vercel 設定 GEMINI_API_KEY 啟用 Gemini 深度解牌）", false);
+        } else {
+          setAiBadge("local", "✦ 目前使用即時白話解讀（Gemini 暫時忙碌）", true);
+        }
+        return;
+      }
+
+      const data = await res.json();
+      if (reqId !== state.aiRequestSeq) return;
+
+      if (data && data.ok && data.reading) {
+        state.aiReading = data.reading;
+        applyReadingToUI(qCtx);
+        renderVerticalList();
+        setAiBadge("gemini", "✦ Gemini 專屬連貫解牌已完成", true);
+        pushGtmEvent("ai_reading_loaded", {
+          spread_count: state.spreadCount,
+          topic: qCtx.topic,
+          model: data.model || "gemini"
+        });
+      } else {
+        setAiBadge("local", "✦ 目前使用即時白話解讀", true);
+      }
+    } catch {
+      if (reqId !== state.aiRequestSeq) return;
+      setAiBadge("local", "✦ 本機即時白話解讀模式", false);
+    }
+  }
+
+  function renderReadingAnalysis() {
+    const questionText = els.questionInput.value.trim();
+    const qCtx = oracle.parseQuestion(questionText);
+
+    state.aiReading = null;
+    els.analysisQuestionEcho.textContent = questionText
+      ? `提問：「${questionText}」（焦點領域：${qCtx.topicLabel}）`
+      : "未填寫指定問題・以目前整體能量作為指引";
+
+    applyReadingToUI(qCtx);
     els.analysisPanel.hidden = false;
     pushGtmEvent("reading_completed", {
       spread_count: state.spreadCount,
       topic: qCtx.topic,
       sub_intent: qCtx.subIntent
     });
+
+    requestGeminiReading(qCtx);
   }
 
   function copyTextFallback(text) {
@@ -901,15 +1008,14 @@
 
     const qCtx = oracle.parseQuestion(els.questionInput.value);
     const positions = SPREAD_POSITIONS[state.spreadCount];
-    const verdict = oracle.buildDirectVerdict(state.drawnCards, qCtx, interpretPair);
-    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
+    const activeData = getActiveReadingData(qCtx);
     const script = voiceStudio.buildSpokenScript(
       state.drawnCards,
       qCtx,
       positions,
-      verdict,
-      pairInsights,
-      oracle.explainCardInQuestion
+      activeData.verdict,
+      activeData.pairInsights,
+      (card, idx) => activeData.getCardExplanation(card, idx)
     );
 
     voiceStudio.speakWithWebSpeech(script, {
@@ -938,12 +1044,36 @@
     if (state.drawnCards.length === 0) return;
     const qCtx = oracle.parseQuestion(els.questionInput.value);
     const positions = SPREAD_POSITIONS[state.spreadCount];
-    const promptText = oracle.buildCopyablePrompt(
-      state.drawnCards,
-      qCtx,
-      positions,
-      interpretPair
-    );
+    const activeData = getActiveReadingData(qCtx);
+    let promptText = "";
+    if (activeData.isGemini) {
+      const qLine = qCtx.raw || "整體近期運勢與建議";
+      const cardLines = state.drawnCards
+        .map(
+          (c, i) =>
+            `${i + 1}. 【${positions[i] || `第 ${i + 1} 張`}】${padCardNumber(c.id)} ${c.name}（${c.fr}｜${c.polarityLabel}）`
+        )
+        .join("\n");
+      const pointLines = activeData.verdict.points.map((pt) => `• ${pt}`).join("\n");
+      const pairSection =
+        activeData.pairInsights.length > 0
+          ? `\n\n【白話雙牌串聯解讀】\n${activeData.pairInsights.map((p) => `• ${p}`).join("\n")}`
+          : "";
+      const detailLines = state.drawnCards
+        .map(
+          (c, i) =>
+            `${i + 1}. 【${positions[i] || `第 ${i + 1} 張`}｜${c.name}】${activeData.getCardExplanation(c, i)}\n   行動建議：${activeData.getCardAdvice(c, i)}`
+        )
+        .join("\n\n");
+      promptText = `【瑪麗・雷諾曼｜Gemini 專屬連貫解牌筆記】\n問題：${qLine}（焦點：${qCtx.topicLabel}）\n\n【抽出牌陣（${state.drawnCards.length} 張）】\n${cardLines}\n\n【重點快讀】\n${pointLines}\n\n【完整連貫解讀】\n${activeData.verdict.headline}\n${activeData.verdict.body}${pairSection}\n\n【逐張白話解讀】\n${detailLines}`;
+    } else {
+      promptText = oracle.buildCopyablePrompt(
+        state.drawnCards,
+        qCtx,
+        positions,
+        interpretPair
+      );
+    }
 
     const showCopied = () => {
       els.btnCopyPrompt.textContent = "已複製綜合解牌筆記！";
@@ -1008,8 +1138,9 @@
 
     const qCtx = oracle.parseQuestion(els.questionInput.value);
     const positions = SPREAD_POSITIONS[state.spreadCount];
-    const verdict = oracle.buildDirectVerdict(state.drawnCards, qCtx, interpretPair);
-    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
+    const activeData = getActiveReadingData(qCtx);
+    const verdict = activeData.verdict;
+    const pairInsights = activeData.pairInsights;
 
     const count = state.drawnCards.length;
     const cols = count === 9 ? 3 : count;
@@ -1103,13 +1234,7 @@
       });
 
       mCtx.font = '400 17px "Noto Serif TC", serif';
-      const exp = oracle.explainCardInQuestion(
-        card,
-        idx,
-        state.spreadCount,
-        qCtx,
-        state.drawnCards
-      );
+      const exp = activeData.getCardExplanation(card, idx);
       blocks.push({
         type: "body",
         lines: wrapCanvasLines(mCtx, exp, noteInnerWidth),
@@ -1118,7 +1243,7 @@
       });
       blocks.push({
         type: "advice",
-        lines: wrapCanvasLines(mCtx, `行動建議：${oracle.getCardAdvice(card, qCtx)}`, noteInnerWidth),
+        lines: wrapCanvasLines(mCtx, `行動建議：${activeData.getCardAdvice(card, idx)}`, noteInnerWidth),
         lineHeight: 25,
         gapAfter: 12
       });
@@ -1644,6 +1769,12 @@
     els.btnShareImage.addEventListener("click", exportReadingImage);
 
     els.btnSpeakReading.addEventListener("click", handleSpeakReading);
+    if (els.btnRetryAi) {
+      els.btnRetryAi.addEventListener("click", () => {
+        const qCtx = oracle.parseQuestion(els.questionInput.value);
+        requestGeminiReading(qCtx);
+      });
+    }
 
     els.btnGoDrawFromRecords.addEventListener("click", () => {
       switchView("reading");
