@@ -252,8 +252,31 @@
             type="text"
             class="parchment-input"
             maxlength="120"
-            placeholder="靜心寫低你嘅問題（可選填，例如：呢份新工作未來三個月發展如何？）"
+            placeholder="靜心寫低你嘅問題（例如：未來三個月內，我在目前部門獲得晉升的機會如何？）"
           />
+          <p class="mindful-cue">
+            ✦ 抽牌前請先深呼吸，喺心底真誠默唸你嘅問題，專注發問先好洗牌抽卡。
+          </p>
+          <details class="question-tips-box">
+            <summary>✦ 點問先最準？5 個小雷諾曼提問技巧（點擊展開）</summary>
+            <ol class="question-tips-list">
+              <li>
+                <strong>問題越具體、越有時間限制，答案越準確：</strong>避免問「我今年的事業如何？」，改問「未來三個月內，我在目前部門獲得晉升的機會如何？」。雷諾曼擅長回答現實、具體的事件發展。
+              </li>
+              <li>
+                <strong>避免「二選一」或「非黑即白」的單一問題：</strong>與其問「我該不該離職？」，不如拆分成兩個問題分別抽牌：「如果我留在原職，未來半年的發展如何？」與「如果我現在離職找新工作，未來半年的發展如何？」。
+              </li>
+              <li>
+                <strong>設定明確的主角與角色（指示牌）：</strong>問感情、人際或合作時，先決定哪張牌代表自己（如紳士／淑女）、哪張牌代表對方（如狐狸代表競爭者、熊代表上司、狗代表朋友），避免解牌時角色混亂。
+              </li>
+              <li>
+                <strong>減少情緒與開放式哲學提問：</strong>雷諾曼不像塔羅牌側重心理探索，少問「我該如何療癒內在？」，多問「我採取什麼具體行動能改善目前的處境？」。
+              </li>
+              <li>
+                <strong>禁止短時間內重複問同一件事：</strong>若對結果不滿意而馬上重抽，牌面只會反映你的焦慮與執念，失去客觀參考價值；建議至少間隔一至兩週，或等現實情況有新變化再問。
+              </li>
+            </ol>
+          </details>
         </div>
 
         <div class="spread-gallery" role="radiogroup" aria-label="選擇雷諾曼牌陣">
@@ -339,7 +362,7 @@
         <div class="wash-hud">
           <p class="stage-eyebrow-fr">Mélanger les Cartes</p>
           <p id="wash-instruction" class="wash-prompt" aria-live="polite">
-            按住牌桌中心攪動洗牌，凝聚你嘅直覺後點擊「收牌」
+            請喺心底一邊真誠默唸你嘅問題，一邊按住牌桌中心攪動洗牌，凝聚直覺後點擊「收牌」
           </p>
         </div>
 
@@ -391,6 +414,7 @@
 
         <!-- Symmetrical Curved 36-Card Fan -->
         <section id="fan-container" class="fan-stage" aria-label="弧形扇形待抽牌組">
+          <p class="draw-mindful-note">✦ 抽牌時請保持心靜，腦海真誠想住你條問題，憑第一直覺點選牌背</p>
           <ul id="deck-fan" class="deck-fan">
             <!-- 36 angled card backs populated by JS -->
           </ul>
