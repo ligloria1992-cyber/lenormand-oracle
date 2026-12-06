@@ -50,6 +50,17 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea,
+select,
+a {
+  touch-action: manipulation;
 }
 
 body {
@@ -594,7 +605,7 @@ button:disabled {
   backdrop-filter: blur(6px);
   color: var(--ink-light);
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 16px;
 }
 
 .parchment-input::placeholder {
@@ -2763,7 +2774,7 @@ button:disabled {
   padding: 0.82rem 0.75rem 0.82rem 1.1rem;
   color: var(--ink-light);
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 16px;
 }
 
 .question-bare-input:focus {
@@ -2936,13 +2947,25 @@ button:disabled {
 
 @media (max-width: 480px) {
   .question-bare-input {
-    padding: 0.75rem 0.45rem 0.75rem 0.8rem;
-    font-size: 0.9rem;
+    padding: 0.72rem 0.45rem 0.72rem 0.8rem;
+    font-size: 16px;
+  }
+
+  .question-bare-input::placeholder {
+    font-size: 14px;
   }
 
   .btn-preset-trigger {
     padding: 0.7rem 0.72rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 }
 
