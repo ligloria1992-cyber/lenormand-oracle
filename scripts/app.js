@@ -13,9 +13,6 @@
       const payload = params || {};
       global.dataLayer = global.dataLayer || [];
       global.dataLayer.push(Object.assign({ event: eventName }, payload));
-      if (typeof global.gtag === "function") {
-        global.gtag("event", eventName, payload);
-      }
     } catch {
       // Ignore tracking errors
     }
