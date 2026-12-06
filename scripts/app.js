@@ -8,6 +8,15 @@
   const oracle = global.LenormandOracle;
   const voiceStudio = global.LenormandVoice;
 
+  function pushGtmEvent(eventName, params) {
+    try {
+      global.dataLayer = global.dataLayer || [];
+      global.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+    } catch {
+      // Ignore tracking errors
+    }
+  }
+
   const SPREAD_POSITIONS = {
     1: ["今日直答重點"],
     3: ["而家情況", "中間關鍵", "最後結果"],
@@ -839,6 +848,11 @@
     }
 
     els.analysisPanel.hidden = false;
+    pushGtmEvent("reading_completed", {
+      spread_count: state.spreadCount,
+      topic: qCtx.topic,
+      sub_intent: qCtx.subIntent
+    });
   }
 
   function copyTextFallback(text) {
@@ -903,6 +917,10 @@
       onStart: () => {
         els.btnSpeakReading.textContent = "■ 停止語音講解";
         setVoiceStatusMessage("正在以廣東話／中文語音講解今次牌陣⋯");
+        pushGtmEvent("voice_narration_started", {
+          spread_count: state.spreadCount,
+          topic: qCtx.topic
+        });
       },
       onEnd: () => {
         els.btnSpeakReading.textContent = "▶ 語音講解（朗讀筆記）";
@@ -928,6 +946,10 @@
 
     const showCopied = () => {
       els.btnCopyPrompt.textContent = "已複製綜合解牌筆記！";
+      pushGtmEvent("reading_notes_copied", {
+        spread_count: state.spreadCount,
+        topic: qCtx.topic
+      });
       setTimeout(() => {
         els.btnCopyPrompt.textContent = "複製綜合解牌與 AI 提示";
       }, 2200);
@@ -1228,6 +1250,10 @@
     link.download = `lenormand-${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
+    pushGtmEvent("share_image_downloaded", {
+      spread_count: state.spreadCount,
+      topic: qCtx.topic
+    });
   }
 
   /* =========================================================
@@ -1272,6 +1298,11 @@
 
     els.btnSaveReading.textContent = "已儲存至紀錄";
     els.btnSaveReading.disabled = true;
+    const qCtx = oracle.parseQuestion(els.questionInput.value);
+    pushGtmEvent("reading_saved", {
+      spread_count: state.spreadCount,
+      topic: qCtx.topic
+    });
   }
 
   function renderHistory() {
