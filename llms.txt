@@ -25,3 +25,10 @@
 - [抽牌占卜室（Reading Room）](https://lenormand-oracle-three.vercel.app/?view=reading): 輸入個人問題並於每日一牌、三牌故事線、五牌十字陣或九宮格全景中洗牌抽卡，即時產生白話結論、雙牌串聯解讀、語音朗讀及 PNG 圖卡匯出。
 - [小雷諾曼三十六牌圖鑑（36-Card Compendium）](https://lenormand-oracle-three.vercel.app/?view=compendium): 查閱全部 36 張傳統小雷諾曼牌（01 騎士至 36 十字架），支援依吉凶屬性、撲克花色（紅心、方塊、梅花、黑桃）及關鍵字篩選與瀏覽經典雙牌聯想。
 - [占卜紀錄檔案（Reading Records）](https://lenormand-oracle-three.vercel.app/?view=records): 查看儲存於使用者瀏覽器本機的過往占卜問題、抽出牌組與日期時間（最多保留 30 筆），並支援一鍵重開回看完整解讀。
+
+## 專題教學與政策頁面（Static Guides & Policy）
+
+- [小雷諾曼 36 張牌義完整百科](https://lenormand-oracle-three.vercel.app/cards-guide.html): 靜態完整收錄 01 騎士至 36 十字架之撲克對應、愛情、事業財運、建議與時間節奏。
+- [雷諾曼愛情占卜攻略](https://lenormand-oracle-three.vercel.app/love-reading.html): 講解如何提問愛情與復合問題、10 張關鍵愛情牌及白話雙牌愛情組合示範。
+- [雷諾曼事業占卜與心靈療癒指南](https://lenormand-oracle-three.vercel.app/career-reading.html): 解析轉工面試、財運組合及每日一牌 5 分鐘心靈療癒（Healing）靜心步驟。
+- [關於神諭室・私隱政策與免責聲明](https://lenormand-oracle-three.vercel.app/privacy.html): 說明 Cookie、GTM 統計、瀏覽器本機 `localStorage` 私隱保護及占卜內容僅供參考之免責聲明。

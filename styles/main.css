@@ -2220,3 +2220,168 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   FOOTER NAV & STATIC SEO GUIDE PAGES
+   ========================================================= */
+.seo-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+
+.seo-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 169, 110, 0.38);
+  background: rgba(200, 169, 110, 0.08);
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.seo-guide-link:hover {
+  background: rgba(200, 169, 110, 0.2);
+  border-color: var(--gold);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 1.2rem;
+  margin-bottom: 0.55rem;
+}
+
+.footer-nav a {
+  color: rgba(235, 227, 206, 0.86);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.footer-nav a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.article-page-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.article-shell {
+  padding: 2rem 2.1rem;
+}
+
+.article-shell h1 {
+  margin: 0.25rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  color: #1f2533;
+  line-height: 1.35;
+}
+
+.article-shell h2 {
+  margin: 1.8rem 0 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(154, 116, 48, 0.25);
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  color: #2b3242;
+}
+
+.article-shell h3 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 1.04rem;
+  color: #4c3b1e;
+}
+
+.article-shell p,
+.article-shell li {
+  color: #2b303c;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.article-lead {
+  font-size: 1.03rem;
+  color: #3b4252;
+  margin-bottom: 1.2rem;
+}
+
+.article-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.4rem 0 0.5rem;
+}
+
+.article-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.article-note-box {
+  background: rgba(154, 116, 48, 0.08);
+  border-left: 3px solid #9a7430;
+  border-radius: 6px;
+  padding: 0.9rem 1.05rem;
+  margin: 1rem 0;
+}
+
+.encyclopedia-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+.encyclopedia-item {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 1.15rem;
+  padding: 1.05rem;
+  border-radius: 8px;
+  border: 1px solid rgba(154, 116, 48, 0.24);
+  background: rgba(255, 250, 240, 0.55);
+}
+
+.encyclopedia-item img {
+  width: 112px;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(154, 116, 48, 0.45);
+}
+
+.encyclopedia-meta {
+  font-size: 0.82rem;
+  color: #7c5c22;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .article-shell {
+    padding: 1.35rem 1.05rem;
+  }
+
+  .encyclopedia-item {
+    grid-template-columns: 1fr;
+  }
+
+  .encyclopedia-item img {
+    width: 120px;
+    height: 180px;
+  }
+}

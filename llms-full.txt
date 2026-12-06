@@ -343,4 +343,32 @@ Source URL: https://lenormand-oracle-three.vercel.app/?view=records
 
 紀錄只儲存於你目前嘅瀏覽器本機內（最多保留 30 筆）。完成一次抽牌後點擊「儲存至占卜紀錄」，即可在此頁查看歷史提問、抽出牌名序列與時間，並支援一鍵重開當時牌陣或清除全部紀錄。
 
+---
+
+## Page 4：小雷諾曼 36 張牌義完整百科
+Source URL: https://lenormand-oracle-three.vercel.app/cards-guide.html
+
+靜態呈現全部 36 張牌（01 騎士至 36 十字架）之牌面圖片、撲克花色對應、關鍵字、核心牌義、感情與人際、事業與財運、行動建議與時間節奏。
+
+---
+
+## Page 5：雷諾曼愛情占卜攻略
+Source URL: https://lenormand-oracle-three.vercel.app/love-reading.html
+
+完整講解如何提問愛情問題（試探心意、曖昧發展、前任復合、單身桃花、長期相處）、愛情吉兆牌與提醒牌對照、白話雙牌愛情組合示範及常見愛情 FAQ。
+
+---
+
+## Page 6：雷諾曼事業占卜與心靈療癒指南
+Source URL: https://lenormand-oracle-three.vercel.app/career-reading.html
+
+涵蓋轉工評估、面試 Offer、工作壓力、財運回報問題庫，事業吉凶組合對照，以及配合柔音夜曲與粵語朗讀嘅 5 分鐘日常心靈療癒（Healing）儀式。
+
+---
+
+## Page 7：關於神諭室・私隱政策與免責聲明
+Source URL: https://lenormand-oracle-three.vercel.app/privacy.html
+
+說明神諭室理念、本機瀏覽器 `localStorage` 私隱保護（不上傳提問資料）、Google Tag Manager（`GTM-MF8T78XB`）與第三方廣告 Cookie 披露，以及占卜僅作自我覺察參考之免責聲明。
+
 © 2026 PETIT LENORMAND · 傳統 36 張小雷諾曼占卡・心靈療癒 Healing・人生方向・事業感情預測
