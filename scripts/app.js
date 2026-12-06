@@ -1767,6 +1767,13 @@
         els.btnOpenGuide.focus();
       }
     });
+
+    document.querySelectorAll(".seo-card-jump").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.cardId);
+        if (id) openCardModal(id, btn);
+      });
+    });
   }
 
   function init() {
