@@ -61,9 +61,6 @@
     isAutoDrawing: false,
     isWashing: false,
     washTimer: null,
-    audioEnabled: false,
-    audioCtx: null,
-    ambientGain: null,
     searchQuery: "",
     polarityFilter: "all",
     suitFilter: "all",
@@ -81,8 +78,6 @@
 
     navTabs: document.querySelectorAll(".nav-link"),
     viewSections: document.querySelectorAll(".view-section"),
-    btnToggleAudio: document.getElementById("btn-toggle-audio"),
-    ambientMusic: document.getElementById("ambient-music"),
 
     stageSetup: document.getElementById("stage-setup"),
     stageWash: document.getElementById("stage-wash"),
@@ -266,89 +261,11 @@
   }
 
   /* =========================================================
-     SOFT SALON NOCTURNE MUSIC & CARD CHIME AUDIO
-     ========================================================= */
-  let musicFadeTimer = null;
-
-  function fadeMusicVolume(targetVol, pauseOnZero) {
-    const audio = els.ambientMusic;
-    if (!audio) return;
-    clearInterval(musicFadeTimer);
-    musicFadeTimer = setInterval(() => {
-      const diff = targetVol - audio.volume;
-      if (Math.abs(diff) <= 0.025) {
-        audio.volume = targetVol;
-        clearInterval(musicFadeTimer);
-        if (pauseOnZero && targetVol === 0) {
-          audio.pause();
-        }
-      } else {
-        audio.volume = Math.max(0, Math.min(1, audio.volume + Math.sign(diff) * 0.025));
-      }
-    }, 45);
-  }
-
-  function setAudioEnabled(enabled) {
-    state.audioEnabled = enabled;
-    els.btnToggleAudio.setAttribute("aria-pressed", String(enabled));
-
-    const AudioContextCtor = global.AudioContext || global.webkitAudioContext;
-    if (AudioContextCtor && !state.audioCtx) {
-      state.audioCtx = new AudioContextCtor();
-    }
-    if (state.audioCtx && state.audioCtx.state === "suspended") {
-      state.audioCtx.resume();
-    }
-
-    const audio = els.ambientMusic;
-    if (!audio) return;
-
-    if (enabled) {
-      audio.volume = 0;
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.then === "function") {
-        playPromise
-          .then(() => fadeMusicVolume(0.45, false))
-          .catch(() => {
-            state.audioEnabled = false;
-            els.btnToggleAudio.setAttribute("aria-pressed", "false");
-          });
-      } else {
-        fadeMusicVolume(0.45, false);
-      }
-    } else {
-      fadeMusicVolume(0, true);
-    }
-  }
-
-  function toggleAudio() {
-    setAudioEnabled(!state.audioEnabled);
-  }
-
-  function playChimeNote(freq) {
-    if (!state.audioEnabled || !state.audioCtx) return;
-    const now = state.audioCtx.currentTime;
-    const osc = state.audioCtx.createOscillator();
-    const gain = state.audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.03, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-    osc.connect(gain);
-    gain.connect(state.audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.5);
-  }
-
-  /* =========================================================
      SPLASH & NAVIGATION
      ========================================================= */
   function dismissSplash(targetView) {
     document.body.classList.remove("is-splash-active");
     els.splashScreen.classList.add("is-hidden");
-    if (!state.audioEnabled) {
-      setAudioEnabled(true);
-    }
     if (targetView) {
       switchView(targetView);
     }
@@ -445,7 +362,6 @@
     state.isWashing = true;
     els.washArena.classList.add("is-swirling");
     els.washInstruction.textContent = "正在感應牌組能量⋯放開後即可收牌";
-    playChimeNote(392);
     swirlWashCards();
     state.washTimer = setInterval(swirlWashCards, 260);
   }
@@ -634,11 +550,6 @@
     const card = state.shuffledDeck[deckIndex];
     state.pickedDeckIndices.push(deckIndex);
     state.drawnCards.push(card);
-
-    playChimeNote(440 + slotIndex * 45);
-    if (state.audioEnabled && state.audioCtx) {
-      setTimeout(() => playChimeNote(659.25 + slotIndex * 35), 140);
-    }
 
     const deckBtn = els.deckFan.querySelector(`[data-deck-index="${deckIndex}"]`);
     if (deckBtn) {
@@ -992,12 +903,6 @@
     return ok;
   }
 
-  function setMusicDucked(ducked) {
-    const audio = els.ambientMusic;
-    if (!audio || !state.audioEnabled) return;
-    fadeMusicVolume(ducked ? 0.12 : 0.45, false);
-  }
-
   function setVoiceStatusMessage(msg) {
     if (!msg) {
       els.voiceStatus.hidden = true;
@@ -1031,7 +936,6 @@
 
     voiceStudio.speakWithWebSpeech(script, {
       rate: 0.92,
-      onDuckMusic: setMusicDucked,
       onStart: () => {
         els.btnSpeakReading.textContent = "■ 停止語音講解";
         setVoiceStatusMessage("正在以廣東話／中文語音講解今次牌陣⋯");
@@ -1896,8 +1800,6 @@
     els.navTabs.forEach((tab) => {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
     });
-
-    els.btnToggleAudio.addEventListener("click", toggleAudio);
 
     els.spreadOptions.forEach((opt) => {
       opt.addEventListener("click", () => {
