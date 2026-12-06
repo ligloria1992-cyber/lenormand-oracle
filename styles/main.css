@@ -2615,3 +2615,42 @@ button:disabled {
   letter-spacing: 0.04em;
   color: rgba(244, 226, 182, 0.88);
 }
+
+/* Preset Questions Pull-down Menu */
+.question-preset-wrap {
+  margin-top: 0.55rem;
+}
+
+.question-preset-select {
+  width: 100%;
+  padding: 0.62rem 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(200, 169, 110, 0.34);
+  background: rgba(12, 18, 28, 0.62);
+  backdrop-filter: blur(6px);
+  color: rgba(240, 217, 162, 0.94);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.question-preset-select:hover,
+.question-preset-select:focus {
+  border-color: var(--gold);
+  background: rgba(16, 24, 38, 0.85);
+  outline: none;
+}
+
+.question-preset-select optgroup {
+  background: #0f1624;
+  color: #d9b56c;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.question-preset-select option {
+  background: #141d2e;
+  color: #f3ecd9;
+  font-weight: 400;
+}

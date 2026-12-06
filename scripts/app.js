@@ -89,6 +89,7 @@
     stageDraw: document.getElementById("stage-draw"),
 
     questionInput: document.getElementById("reading-question"),
+    questionPresets: document.getElementById("question-presets"),
     spreadOptions: document.querySelectorAll(".spread-card-option"),
     btnStartRitual: document.getElementById("btn-start-ritual"),
     btnSkipToFan: document.getElementById("btn-skip-to-fan"),
@@ -1907,6 +1908,15 @@
 
     els.btnStartRitual.addEventListener("click", startWashRitual);
     els.btnSkipToFan.addEventListener("click", () => enterDrawStage(true));
+
+    if (els.questionPresets) {
+      els.questionPresets.addEventListener("change", (e) => {
+        const chosen = (e.target.value || "").trim();
+        if (!chosen) return;
+        els.questionInput.value = chosen;
+        els.questionInput.focus();
+      });
+    }
 
     els.washArena.addEventListener("pointerdown", beginWashing);
     global.addEventListener("pointerup", stopWashing);
