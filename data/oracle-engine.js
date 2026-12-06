@@ -103,6 +103,15 @@
     return card.keywords ? card.keywords.slice(0, 2).join("、") : card.name;
   }
 
+  function getCardAdvice(card, qCtx) {
+    if (!card) return "";
+    const topic = qCtx && qCtx.topic ? qCtx.topic : "general";
+    if (global.LenormandData && typeof global.LenormandData.getCardAdvice === "function") {
+      return global.LenormandData.getCardAdvice(card, topic);
+    }
+    return card.advice;
+  }
+
   function getRoleTag(slotIndex, spreadCount) {
     if (spreadCount === 1) return "今日直答重點";
     if (spreadCount === 3) {
@@ -153,6 +162,7 @@
     const firstCue = getCue(first, qCtx.topic);
     const centerCue = getCue(center, qCtx.topic);
     const lastCue = getCue(last, qCtx.topic);
+    const finalAdvice = getCardAdvice(last, qCtx);
 
     let headline = "";
     let verdictDetail = "";
@@ -173,11 +183,11 @@
       }
 
       if (drawn.length === 1) {
-        verdictDetail = `單牌「${first.name}」講得好直接：${first.love} 下一步建議：${first.advice}`;
+        verdictDetail = `單牌「${first.name}」講得好直接：${first.love} 下一步建議：${finalAdvice}`;
       } else {
         verdictDetail = action
-          ? `牌組入面有聯絡訊號，近期好有機會靠傾計或傳訊睇清對方想法。由「${first.name}（${firstCue}）」走到最後「${last.name}（${lastCue}）」，提醒你：${last.advice}`
-          : `而家相處重點喺「${firstCue}」，最後「${last.name}」顯示氣氛會走向「${lastCue}」。建議：${last.advice}`;
+          ? `牌組入面有聯絡訊號，近期好有機會靠傾計或傳訊睇清對方想法。由「${first.name}（${firstCue}）」走到最後「${last.name}（${lastCue}）」，建議你：${finalAdvice}`
+          : `而家相處重點喺「${firstCue}」，最後「${last.name}」顯示氣氛會走向「${lastCue}」。建議：${finalAdvice}`;
       }
     } else if (qCtx.subIntent === "reconcile") {
       const contact = hasCard(drawn, [1, 27, 12, 18, 24, 25, 33]);
@@ -191,8 +201,8 @@
       }
       verdictDetail =
         drawn.length === 1
-          ? `「${first.name}」指向：${first.love} 建議：${first.advice}`
-          : `起點係「${firstCue}」，中間關鍵喺「${centerCue}」，最後落喺「${last.name}（${lastCue}）」。做法上：${last.advice}`;
+          ? `「${first.name}」指向：${first.love} 建議：${finalAdvice}`
+          : `起點係「${firstCue}」，中間關鍵喺「${centerCue}」，最後落喺「${last.name}（${lastCue}）」。做法上：${finalAdvice}`;
     } else if (qCtx.subIntent === "singles_romance") {
       const incoming = hasCard(drawn, [1, 2, 9, 13, 17, 20, 24, 31]);
       if (incoming && last.polarity !== "negative") {
@@ -204,8 +214,8 @@
       }
       verdictDetail =
         drawn.length === 1
-          ? `「${first.name}」提醒你：${first.love} 建議：${first.advice}`
-          : `開頭狀態係「${firstCue}」，最後走向「${last.name}（${lastCue}）」，預計時間感約「${last.timing}」。最重要係：${last.advice}`;
+          ? `「${first.name}」提醒你：${first.love} 建議：${finalAdvice}`
+          : `開頭狀態係「${firstCue}」，最後走向「${last.name}（${lastCue}）」，預計時間感約「${last.timing}」。最重要係：${finalAdvice}`;
     } else if (qCtx.subIntent === "marriage" || qCtx.subIntent === "love_general") {
       if (posCards.length > negCards.length && last.polarity !== "negative") {
         headline =
@@ -219,14 +229,14 @@
       }
 
       if (drawn.length === 1) {
-        verdictDetail = `抽到「${first.name}」：${first.love} 建議你：${first.advice}`;
+        verdictDetail = `抽到「${first.name}」：${first.love} 建議你：${finalAdvice}`;
       } else {
         const helpPart = posCards.length ? `順暢位喺${listNames(posCards.slice(0, 2))}` : "";
         const warnPart = negCards.length ? `要留意${listNames(negCards.slice(0, 2))}帶來嘅磨擦或誤會` : "";
         const middleNote = [helpPart, warnPart].filter(Boolean).join("；");
         verdictDetail = `由目前嘅「${firstCue}」開始，最後走向「${last.name}（${lastCue}）」。${
           middleNote ? `${middleNote}。` : ""
-        }建議做法：${last.advice}`;
+        }建議做法：${finalAdvice}`;
       }
     } else if (qCtx.subIntent === "job_change") {
       const moveGood = hasCard(drawn, [1, 3, 17, 31, 33, 34, 2]);
@@ -238,7 +248,7 @@
       } else {
         headline = "直白結論：可以睇住新機會同比較條件，等 offer 同細節落實晒先決定。";
       }
-      verdictDetail = `眼前情況係「${firstCue}」，中間要衡量「${centerCue}」，最後走向「${last.name}（${lastCue}）」。建議：${last.advice}`;
+      verdictDetail = `眼前情況係「${firstCue}」，中間要衡量「${centerCue}」，最後走向「${last.name}（${lastCue}）」。建議：${finalAdvice}`;
     } else if (qCtx.subIntent === "job_hunt") {
       if (last.polarity === "positive" || hasCard(drawn, [1, 27, 31, 33, 25])) {
         headline = "直白結論：機會幾樂觀！好快會有消息通知、面試進展或合適 offer。";
@@ -247,7 +257,7 @@
       } else {
         headline = "直白結論：有機會成事，但要靠你主動跟進同準備充足，細節會影響結果。";
       }
-      verdictDetail = `由「${firstCue}」走到「${last.name}（${lastCue}）」，時間大約係「${last.timing}」。最重要：${last.advice}`;
+      verdictDetail = `由「${firstCue}」走到「${last.name}（${lastCue}）」，時間大約係「${last.timing}」。最重要：${finalAdvice}`;
     } else if (qCtx.subIntent === "wealth_gain") {
       const rich = hasCard(drawn, [34, 15, 31, 2, 33]);
       const leak = hasCard(drawn, [23, 10, 8, 6, 14]);
@@ -258,7 +268,7 @@
       } else {
         headline = "直白結論：有賺錢機會，但要睇清楚風險同止蝕位，唔好貪快加碼。";
       }
-      verdictDetail = `目前財務重點係「${firstCue}」，最後去到「${last.name}（${lastCue}）」。建議：${last.advice}`;
+      verdictDetail = `目前財務重點係「${firstCue}」，最後去到「${last.name}（${lastCue}）」。建議：${finalAdvice}`;
     } else {
       if (qCtx.isTiming) {
         headline = `直白回答：事情由「${firstCue}」推進到「${lastCue}」，時間大約係「${last.timing}」。`;
@@ -281,14 +291,14 @@
             : qCtx.topic === "career" || qCtx.topic === "wealth"
               ? first.career
               : first.core
-        } 建議做法：${first.advice}`;
+        } 建議做法：${finalAdvice}`;
       } else {
         const helpPart = posCards.length ? `幫到你嘅牌有${listNames(posCards.slice(0, 2))}` : "";
         const warnPart = negCards.length ? `要注意${listNames(negCards.slice(0, 2))}帶來嘅變數` : "";
         const balanceLine = [helpPart, warnPart].filter(Boolean).join("；");
         verdictDetail = `整件事由「${firstCue}」開始，最後落喺「${last.name}（${lastCue}）」。${
           balanceLine ? `${balanceLine}。` : ""
-        }實用建議：${last.advice}`;
+        }實用建議：${finalAdvice}`;
       }
     }
 
@@ -312,7 +322,7 @@
       ? `；要避開／留意${listNames(negCards.slice(0, 2))}`
       : "；整體阻力唔大";
     points.push(`重點提醒：${helpNote}${warnNote}`);
-    points.push(`建議做法：${last.advice}（時間感：${last.timing}）`);
+    points.push(`建議做法：${finalAdvice}（時間感：${last.timing}）`);
 
     return { headline, body: verdictDetail, points };
   }
@@ -337,8 +347,22 @@
   /**
    * Explain one drawn card in short, plain Cantonese tailored to the slot & question.
    */
-  function explainCardInQuestion(card, slotIndex, spreadCount, qCtx) {
+  function explainCardInQuestion(card, slotIndex, spreadCount, qCtx, drawn) {
     const roleTag = getRoleTag(slotIndex, spreadCount);
+
+    if ((card.id === 28 || card.id === 29) && Array.isArray(drawn) && drawn.length > 1) {
+      const prevCard = slotIndex > 0 ? drawn[slotIndex - 1] : null;
+      const nextCard = slotIndex < drawn.length - 1 ? drawn[slotIndex + 1] : null;
+      const neighborCue = [prevCard, nextCard]
+        .filter(Boolean)
+        .map((c) => `「${c.name}（${getCue(c, qCtx.topic)}）」`)
+        .join("同");
+      const personRole = card.id === 28 ? "男方" : "女方";
+      if (qCtx.topic === "love") {
+        return `【${roleTag}｜${card.name}】代表關係入面${personRole}此刻心態同表現；連住旁邊嘅${neighborCue}去睇，佢而家最重要嘅感受正正圍繞呢兩樣嘢。`;
+      }
+      return `【${roleTag}｜${card.name}】代表關鍵${personRole}人物，旁邊連住${neighborCue}，顯示佢此刻想法同做法正受呢件事帶動。`;
+    }
 
     let specificMeaning = card.core;
     if (qCtx.topic === "love") {
@@ -413,7 +437,7 @@
     const detailLines = drawn
       .map((c, i) => {
         const exp = explainCardInQuestion(c, i, drawn.length, qCtx, drawn);
-        return `${i + 1}. ${exp}\n   行動建議：${c.advice}`;
+        return `${i + 1}. ${exp}\n   行動建議：${getCardAdvice(c, qCtx)}`;
       })
       .join("\n\n");
 
@@ -444,6 +468,7 @@ ${detailLines}
 
   global.LenormandOracle = {
     parseQuestion,
+    getCardAdvice,
     buildDirectVerdict,
     getPairInsights,
     explainCardInQuestion,

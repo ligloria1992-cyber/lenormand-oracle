@@ -756,7 +756,7 @@
 
       const adv = document.createElement("p");
       adv.className = "breakdown-advice";
-      adv.textContent = `行動建議：${card.advice}`;
+      adv.textContent = `行動建議：${oracle.getCardAdvice(card, qCtx)}`;
 
       body.append(meta, title, qAnswer, adv);
       li.append(thumbWrap, body);
@@ -817,7 +817,7 @@
 
       const advice = document.createElement("p");
       advice.className = "breakdown-advice";
-      advice.textContent = `行動建議：${card.advice}`;
+      advice.textContent = `行動建議：${oracle.getCardAdvice(card, qCtx)}`;
 
       item.append(head, title, kw, qExplain, advice);
       els.analysisBreakdown.appendChild(item);
@@ -1095,7 +1095,7 @@
       });
       blocks.push({
         type: "advice",
-        lines: wrapCanvasLines(mCtx, `行動建議：${card.advice}`, noteInnerWidth),
+        lines: wrapCanvasLines(mCtx, `行動建議：${oracle.getCardAdvice(card, qCtx)}`, noteInnerWidth),
         lineHeight: 25,
         gapAfter: 12
       });
