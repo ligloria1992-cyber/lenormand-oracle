@@ -1730,6 +1730,12 @@
     setReadingStage("setup");
     renderCompendium();
     renderHistory();
+
+    const params = new URLSearchParams(global.location.search);
+    const initialView = params.get("view");
+    if (initialView && ["reading", "compendium", "records"].includes(initialView)) {
+      dismissSplash(initialView);
+    }
   }
 
   init();

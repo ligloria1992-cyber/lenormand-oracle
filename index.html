@@ -45,83 +45,71 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Petit Lenormand 瑪麗・雷諾曼神諭室",
-      "url": "https://lenormand-oracle-three.vercel.app/",
-      "alternateName": ["雷諾曼占卡", "心靈療癒人生方向占卜", "事業感情預測 Lenormand Healing Oracle"],
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "Web",
-      "inLanguage": ["zh-HK", "zh-Hant", "en"],
-      "description": "經典 36 張小雷諾曼牌（Petit Lenormand）線上占卡與圖鑑百科，結合 18 世紀古典油畫牌面、心靈療癒（Healing）、人生方向指引、事業感情預測及柔音配樂與語音解牌。",
-      "keywords": "雷諾曼牌, 小雷諾曼, 占卡, 線上占卡, 心靈療癒, healing, 人生方向, 方向指引, 事業感情預測, 事業預測, 感情預測, 36張牌義, Petit Lenormand",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "HKD"
-      }
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "咩係小雷諾曼牌（Petit Lenormand）？適合用嚟做心靈療癒定事業感情預測？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "小雷諾曼牌係源於 18 至 19 世紀歐洲嘅 36 張占卡系統，牌面取材自日常事物，特別適合用嚟作清晰務實嘅事業感情預測、尋找人生方向，亦可以配搭柔音配樂作為日常靜心同心靈療癒（Healing）嘅自我整理工具。"
+          "@type": "Organization",
+          "@id": "https://lenormand-oracle-three.vercel.app/#organization",
+          "name": "Petit Lenormand 瑪麗・雷諾曼神諭室",
+          "alternateName": "Mary Lenormand Oracle Studio",
+          "url": "https://lenormand-oracle-three.vercel.app/",
+          "logo": "https://lenormand-oracle-three.vercel.app/assets/favicon.svg",
+          "description": "線上 36 張傳統小雷諾曼占卡、心靈療癒（Healing）、人生方向指引及事業感情預測網站。",
+          "areaServed": ["HK", "TW", "Global"],
+          "availableLanguage": ["zh-HK", "zh-Hant", "en", "fr"]
+        },
+        {
+          "@type": ["WebApplication", "Service"],
+          "@id": "https://lenormand-oracle-three.vercel.app/#service",
+          "name": "Petit Lenormand 瑪麗・雷諾曼神諭室｜線上 36 張小雷諾曼占卡與牌義圖鑑",
+          "serviceType": "Online Petit Lenormand Card Reading & 36-Card Compendium",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Web",
+          "inLanguage": ["zh-HK", "zh-Hant", "en", "fr"],
+          "url": "https://lenormand-oracle-three.vercel.app/",
+          "provider": {
+            "@id": "https://lenormand-oracle-three.vercel.app/#organization"
+          },
+          "description": "經典 36 張小雷諾曼牌（Petit Lenormand）免費線上占卡網站，提供每日一牌、三牌故事線、五牌十字陣與九宮格全景四款牌陣，涵蓋心靈療癒（Healing）、人生方向指引及事業感情預測，並附完整 36 張圖鑑、粵語／中文語音講解及牌陣圖卡匯出。",
+          "offers": {
+            "@type": "Offer",
+            "name": "免費線上雷諾曼占卡、白話解牌筆記與 36 張圖鑑查閱",
+            "price": "0",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://lenormand-oracle-three.vercel.app/"
           }
         },
         {
-          "@type": "Question",
-          "name": "雷諾曼占卡同塔羅牌有咩分別？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "雷諾曼牌冇正逆位之分，讀牌重點係將相鄰幾張牌當成詞組串聯（前一張為主語、後一張為修飾方向），直接反映真實生活事件、時間節奏同可行建議，非常容易上手。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "線上抽雷諾曼牌可以問邊幾類問題？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "支援愛情曖昧心意、復合機會、轉工升職與事業預測、財運流動、人生方向抉擇及每日一牌心靈療癒指引，並提供每日一牌、三牌故事線、五牌十字陣及九宮格全景四款牌陣。"
-          }
-        }
-      ]
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "DefinedTermSet",
-      "@id": "https://lenormand-oracle-three.vercel.app/#glossary",
-      "name": "小雷諾曼占卡與心靈療癒詞彙表 (Petit Lenormand Glossary)",
-      "description": "古典 36 張小雷諾曼占卡系統的核心占卜概念，涵蓋心靈療癒 (Healing)、人生方向指引、事業感情預測與牌陣組合解析。",
-      "inLanguage": "zh-HK",
-      "url": "https://lenormand-oracle-three.vercel.app/",
-      "hasDefinedTerm": [
-        {
-          "@type": "DefinedTerm",
-          "name": "小雷諾曼牌 (Petit Lenormand)",
-          "description": "源自十八世紀歐洲、由 36 張日常象徵牌組成的占卜系統，透過兩張以上牌卡並列與鏡像位置解讀現實脈絡、事業與感情走向。"
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "心靈療癒占卡 (Spiritual Healing Card Reading)",
-          "description": "以每日一牌或直覺抽牌覺察當下情緒壓力與內在課題，提供溫柔而具行動力的心靈療癒與自我對焦建議。"
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "人生方向指引 (Life Direction Guidance)",
-          "description": "利用三牌故事線或五牌十字陣分析現況阻礙、行動節奏與短期走向，協助釐清生活抉擇與人生方向。"
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "事業感情預測 (Career & Love Forecast)",
-          "description": "針對職場轉工、合作機會、曖昧關係、互動距離與復合可能，運用牌組搭配與九宮格全景作出清晰預測。"
+          "@type": "FAQPage",
+          "@id": "https://lenormand-oracle-three.vercel.app/#faq",
+          "inLanguage": ["zh-HK", "zh-Hant"],
+          "url": "https://lenormand-oracle-three.vercel.app/",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "1. 小雷諾曼占卡點解唔分正逆位？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "每張牌本身已經帶有明確吉凶或中性訊息，透過前後兩張牌互相修飾，直接反映事件結果同人生方向。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "2. 點樣用雷諾曼做心靈療癒（Healing）同事業感情預測？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "抽牌前先靜心寫低具體問題（例如近期轉工方向、對方心意或目前需要療癒嘅位置），系統會自動按牌陣位置與相鄰組合為你逐張解讀。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "3. 網站需要收費或者註冊帳號嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "完全免費（HKD 0）且免註冊，所有占卜紀錄只儲存於你目前嘅瀏覽器本機內（最多保留 30 筆），唔會上傳個人提問資料。"
+              }
+            }
+          ]
         }
       ]
     }
@@ -619,6 +607,7 @@
           <div class="seo-faq-list">
             <p><strong>1. 小雷諾曼占卡點解唔分正逆位？</strong><br />每張牌本身已經帶有明確吉凶或中性訊息，透過前後兩張牌互相修飾，直接反映事件結果同人生方向。</p>
             <p><strong>2. 點樣用雷諾曼做心靈療癒（Healing）同事業感情預測？</strong><br />抽牌前先靜心寫低具體問題（例如近期轉工方向、對方心意或目前需要療癒嘅位置），系統會自動按牌陣位置與相鄰組合為你逐張解讀。</p>
+            <p><strong>3. 網站需要收費或者註冊帳號嗎？</strong><br />完全免費（HKD 0）且免註冊，所有占卜紀錄只儲存於你目前嘅瀏覽器本機內（最多保留 30 筆），唔會上傳個人提問資料。</p>
           </div>
 
           <h4 class="seo-index-title">全部 36 張小雷諾曼牌快速查閱</h4>
