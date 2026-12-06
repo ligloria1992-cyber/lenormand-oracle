@@ -1,14 +1,14 @@
 /**
  * Vercel Node.js Function: /api/interpret
- * Uses Google Gemini (default: gemini-2.5-flash) to synthesize a coherent,
+ * Uses Google Gemini (default: gemini-3.5-flash-lite) to synthesize a coherent,
  * deeply contextual, plain Hong Kong Cantonese Petit Lenormand reading.
  *
  * Environment Variables (configure in Vercel Dashboard -> Settings -> Environment Variables):
  * - GEMINI_API_KEY (required)
- * - GEMINI_MODEL   (optional, default: "gemini-2.5-flash")
+ * - GEMINI_MODEL   (optional, default: "gemini-3.5-flash-lite")
  */
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 const SYSTEM_INSTRUCTION = `你係「瑪麗・雷諾曼神諭室」嘅資深小雷諾曼（Petit Lenormand）解牌師，亦係一位溫暖、細心、講嘢好有條理同好貼地嘅香港朋友。
 
