@@ -272,36 +272,63 @@
             </details>
           </div>
           <label for="reading-question" class="sr-only">輸入你的占卜問題（可選填）</label>
-          <input
-            id="reading-question"
-            type="text"
-            class="parchment-input"
-            maxlength="120"
-            placeholder="靜心寫低你嘅問題（或從下方常見問題選單快速揀選）"
-          />
-          <div class="question-preset-wrap">
-            <label for="question-presets" class="sr-only">快速選擇 10 條常見精準問題</label>
-            <select id="question-presets" class="question-preset-select">
-              <option value="">✦ 唔知點問？點此揀選 10 條常見精準問題 ▾</option>
-              <optgroup label="愛情與關係">
-                <option value="未來兩個月內，我同曖昧對象嘅關係會有咩實際發展？">1. 未來兩個月內，我同曖昧對象嘅關係會有咩實際發展？</option>
-                <option value="對方而家心入面點睇我？短期內會唔會主動進一步？">2. 對方而家心入面點睇我？短期內會唔會主動進一步？</option>
-                <option value="我同前任喺未來三個月內，仲有冇機會重新聯絡或修補關係？">3. 我同前任喺未來三個月內，仲有冇機會重新聯絡或修補關係？</option>
-                <option value="未來三個月內，我有冇機會遇到合適嘅新桃花／脫單對象？">4. 未來三個月內，我有冇機會遇到合適嘅新桃花／脫單對象？</option>
-              </optgroup>
-              <optgroup label="事業與工作">
-                <option value="未來三個月內，我喺目前部門獲得晉升或賞識嘅機會點樣？">5. 未來三個月內，我喺目前部門獲得晉升或賞識嘅機會點樣？</option>
-                <option value="如果我未來三個月開始搵新工，搵到理想 Offer 嘅進展會點？">6. 如果我未來三個月開始搵新工，搵到理想 Offer 嘅進展會點？</option>
-                <option value="針對而家工作上最困擾我嘅問題，我採取咩具體行動最能改善？">7. 針對而家工作上最困擾我嘅問題，我採取咩具體行動最能改善？</option>
-              </optgroup>
-              <optgroup label="家庭與財務">
-                <option value="未來三個月內，我同家人／伴侶嘅相處氣氛同家庭事務發展如何？">8. 未來三個月內，我同家人／伴侶嘅相處氣氛同家庭事務發展如何？</option>
-                <option value="未來三個月內，我嘅正財與整體財運流向如何？有咩要特別留神？">9. 未來三個月內，我嘅正財與整體財運流向如何？有咩要特別留神？</option>
-              </optgroup>
-              <optgroup label="整體運勢與指引">
-                <option value="未來一個月內，我最值得把握嘅好機會同需要避開嘅阻礙係咩？">10. 未來一個月內，我最值得把握嘅好機會同需要避開嘅阻礙係咩？</option>
-              </optgroup>
-            </select>
+          <div class="question-input-shell" id="question-input-shell">
+            <input
+              id="reading-question"
+              type="text"
+              class="question-bare-input"
+              maxlength="120"
+              placeholder="靜心寫低你嘅問題（或點右側「常見問題」快速揀選）"
+            />
+            <button
+              type="button"
+              id="btn-clear-question"
+              class="btn-clear-question"
+              aria-label="清除問題內容"
+              title="清除問題"
+              hidden
+            >
+              ✕
+            </button>
+            <span class="question-shell-divider" aria-hidden="true"></span>
+            <button
+              type="button"
+              id="btn-toggle-presets"
+              class="btn-preset-trigger"
+              aria-expanded="false"
+              aria-controls="question-presets-popover"
+            >
+              <span>常見問題</span>
+              <span class="preset-chevron" aria-hidden="true">▾</span>
+            </button>
+
+            <div
+              id="question-presets-popover"
+              class="question-presets-popover"
+              role="dialog"
+              aria-label="10 條常見精準問題"
+              hidden
+            >
+              <div class="preset-tabs" role="tablist" aria-label="問題分類">
+                <button type="button" class="preset-tab is-active" data-preset-cat="all" role="tab" aria-selected="true">全部</button>
+                <button type="button" class="preset-tab" data-preset-cat="love" role="tab" aria-selected="false">愛情</button>
+                <button type="button" class="preset-tab" data-preset-cat="career" role="tab" aria-selected="false">事業</button>
+                <button type="button" class="preset-tab" data-preset-cat="family" role="tab" aria-selected="false">家庭財務</button>
+                <button type="button" class="preset-tab" data-preset-cat="fortune" role="tab" aria-selected="false">運勢</button>
+              </div>
+              <ul id="question-presets-list" class="preset-items-list">
+                <li><button type="button" class="preset-item-btn" data-cat="love" data-q="未來兩個月內，我同曖昧對象嘅關係會有咩實際發展？"><span class="preset-cat-tag">愛情</span><span>未來兩個月內，我同曖昧對象嘅關係會有咩實際發展？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="love" data-q="對方而家心入面點睇我？短期內會唔會主動進一步？"><span class="preset-cat-tag">愛情</span><span>對方而家心入面點睇我？短期內會唔會主動進一步？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="love" data-q="我同前任喺未來三個月內，仲有冇機會重新聯絡或修補關係？"><span class="preset-cat-tag">愛情</span><span>我同前任喺未來三個月內，仲有冇機會重新聯絡或修補關係？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="love" data-q="未來三個月內，我有冇機會遇到合適嘅新桃花／脫單對象？"><span class="preset-cat-tag">愛情</span><span>未來三個月內，我有冇機會遇到合適嘅新桃花／脫單對象？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="career" data-q="未來三個月內，我喺目前部門獲得晉升或賞識嘅機會點樣？"><span class="preset-cat-tag">事業</span><span>未來三個月內，我喺目前部門獲得晉升或賞識嘅機會點樣？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="career" data-q="如果我未來三個月開始搵新工，搵到理想 Offer 嘅進展會點？"><span class="preset-cat-tag">事業</span><span>如果我未來三個月開始搵新工，搵到理想 Offer 嘅進展會點？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="career" data-q="針對而家工作上最困擾我嘅問題，我採取咩具體行動最能改善？"><span class="preset-cat-tag">事業</span><span>針對而家工作上最困擾我嘅問題，我採取咩具體行動最能改善？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="family" data-q="未來三個月內，我同家人／伴侶嘅相處氣氛同家庭事務發展如何？"><span class="preset-cat-tag">家庭</span><span>未來三個月內，我同家人／伴侶嘅相處氣氛同家庭事務發展如何？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="family" data-q="未來三個月內，我嘅正財與整體財運流向如何？有咩要特別留神？"><span class="preset-cat-tag">財務</span><span>未來三個月內，我嘅正財與整體財運流向如何？有咩要特別留神？</span></button></li>
+                <li><button type="button" class="preset-item-btn" data-cat="fortune" data-q="未來一個月內，我最值得把握嘅好機會同需要避開嘅阻礙係咩？"><span class="preset-cat-tag">運勢</span><span>未來一個月內，我最值得把握嘅好機會同需要避開嘅阻礙係咩？</span></button></li>
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -88,8 +88,13 @@
     stageWash: document.getElementById("stage-wash"),
     stageDraw: document.getElementById("stage-draw"),
 
+    questionInputShell: document.getElementById("question-input-shell"),
     questionInput: document.getElementById("reading-question"),
-    questionPresets: document.getElementById("question-presets"),
+    btnClearQuestion: document.getElementById("btn-clear-question"),
+    btnTogglePresets: document.getElementById("btn-toggle-presets"),
+    questionPresetsPopover: document.getElementById("question-presets-popover"),
+    presetTabs: document.querySelectorAll(".preset-tab"),
+    presetItemBtns: document.querySelectorAll(".preset-item-btn"),
     spreadOptions: document.querySelectorAll(".spread-card-option"),
     btnStartRitual: document.getElementById("btn-start-ritual"),
     btnSkipToFan: document.getElementById("btn-skip-to-fan"),
@@ -1909,12 +1914,76 @@
     els.btnStartRitual.addEventListener("click", startWashRitual);
     els.btnSkipToFan.addEventListener("click", () => enterDrawStage(true));
 
-    if (els.questionPresets) {
-      els.questionPresets.addEventListener("change", (e) => {
-        const chosen = (e.target.value || "").trim();
-        if (!chosen) return;
-        els.questionInput.value = chosen;
+    const syncClearQuestionVisibility = () => {
+      if (!els.btnClearQuestion) return;
+      els.btnClearQuestion.hidden = els.questionInput.value.trim().length === 0;
+    };
+
+    const setPresetsPopoverOpen = (isOpen) => {
+      if (!els.questionPresetsPopover || !els.btnTogglePresets) return;
+      els.questionPresetsPopover.hidden = !isOpen;
+      els.btnTogglePresets.setAttribute("aria-expanded", String(isOpen));
+    };
+
+    els.questionInput.addEventListener("input", syncClearQuestionVisibility);
+    syncClearQuestionVisibility();
+
+    if (els.btnClearQuestion) {
+      els.btnClearQuestion.addEventListener("click", () => {
+        els.questionInput.value = "";
+        syncClearQuestionVisibility();
         els.questionInput.focus();
+      });
+    }
+
+    if (els.btnTogglePresets && els.questionPresetsPopover) {
+      els.btnTogglePresets.addEventListener("click", () => {
+        const nextOpen = els.questionPresetsPopover.hidden;
+        setPresetsPopoverOpen(nextOpen);
+      });
+
+      els.presetTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const cat = tab.dataset.presetCat || "all";
+          els.presetTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          els.presetItemBtns.forEach((btn) => {
+            const li = btn.closest("li");
+            if (!li) return;
+            li.hidden = cat !== "all" && btn.dataset.cat !== cat;
+          });
+        });
+      });
+
+      els.presetItemBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = (btn.dataset.q || "").trim();
+          if (!chosen) return;
+          els.questionInput.value = chosen;
+          syncClearQuestionVisibility();
+          setPresetsPopoverOpen(false);
+          els.questionInput.focus();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (
+          !els.questionPresetsPopover.hidden &&
+          els.questionInputShell &&
+          !els.questionInputShell.contains(e.target)
+        ) {
+          setPresetsPopoverOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !els.questionPresetsPopover.hidden) {
+          setPresetsPopoverOpen(false);
+          els.btnTogglePresets.focus();
+        }
       });
     }
 
