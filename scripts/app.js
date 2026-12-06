@@ -9,24 +9,24 @@
   const voiceStudio = global.LenormandVoice;
 
   const SPREAD_POSITIONS = {
-    1: ["今日核心指引"],
-    3: ["現況焦點", "核心發展", "最終走向"],
+    1: ["今日直答重點"],
+    3: ["而家情況", "中間關鍵", "最後結果"],
     5: [
-      "上方・外在影響",
-      "左側・過去背景",
-      "中心・核心現況",
-      "右側・即將發展",
-      "下方・根基與建議"
+      "上方・外界影響因素",
+      "左側・之前背景",
+      "中心・而家核心情況",
+      "右側・好快出現轉變",
+      "下方・最後結果與建議"
     ],
     9: [
-      "過去起因",
-      "現在表面",
-      "未來趨向",
-      "隱性影響",
-      "核心焦點（中心）",
-      "外在顯化",
-      "深層根基",
-      "行動建議",
+      "過去原因",
+      "眼前表面情況",
+      "接下來走向",
+      "暗中影響因素",
+      "全盤最重要核心",
+      "對方或外界態度",
+      "你內心真實想法",
+      "最有效做法",
       "最終結果"
     ]
   };
@@ -711,89 +711,6 @@
     });
   }
 
-  /* =========================================================
-     QUESTION-AWARE INTERPRETATION ENGINE
-     ========================================================= */
-  function detectQuestionContext(rawQuestion) {
-    const q = (rawQuestion || "").trim();
-    const lower = q.toLowerCase();
-
-    let topic = "general";
-    let topicLabel = "整體運勢與局勢";
-
-    if (/愛|情|戀|拍拖|復合|曖昧|分手|婚姻|結婚|老公|老婆|男友|女友|對象|鍾意|喜歡|桃花|佢點睇|前任|伴侶|心意/.test(lower)) {
-      topic = "love";
-      topicLabel = "感情與人際關係";
-    } else if (/工|轉工|辭職|面試|升職|事業|公司|老闆|上司|同事|職場|創業|offer|job|career|考試|讀書|學業/.test(lower)) {
-      topic = "career";
-      topicLabel = "工作、事業與學業";
-    } else if (/錢|財|投資|股票|加薪|人工|買樓|生意|收入|偏財|財運|漏財|賺/.test(lower)) {
-      topic = "wealth";
-      topicLabel = "財務與資源流向";
-    } else if (/健康|身體|病|睡眠|壓力|情緒|休養/.test(lower)) {
-      topic = "health";
-      topicLabel = "身心健康狀態";
-    } else if (/應該|好唔好|點揀|選擇|定係|去唔去|決定|轉唔轉/.test(lower)) {
-      topic = "decision";
-      topicLabel = "抉擇與行動方向";
-    }
-
-    const isYesNo = /會唔會|好唔好|可唔可以|成唔成|得唔得|應唔應該|是否|能否/.test(lower);
-    return { raw: q, topic, topicLabel, isYesNo };
-  }
-
-  function getPositionBridge(slotIndex, spreadCount) {
-    const positions = SPREAD_POSITIONS[spreadCount] || [];
-    const role = positions[slotIndex] || `第 ${slotIndex + 1} 位`;
-    if (spreadCount === 1) {
-      return `喺「${role}」單牌直答入面`;
-    }
-    if (slotIndex === 0) {
-      return `喺【${role}】（事件源頭／目前立足點）`;
-    }
-    if (slotIndex === spreadCount - 1) {
-      return `喺【${role}】（最終落點與走向）`;
-    }
-    if (spreadCount === 5 && slotIndex === 2) {
-      return `喺【${role}】（成件事最核心關鍵）`;
-    }
-    if (spreadCount === 9 && slotIndex === 4) {
-      return `喺【${role}】（九宮格正中主軸）`;
-    }
-    return `喺【${role}】（推動過程與變化）`;
-  }
-
-  function explainCardForQuestion(card, slotIndex, spreadCount, qCtx) {
-    const bridge = getPositionBridge(slotIndex, spreadCount);
-    const hasQ = Boolean(qCtx && qCtx.raw);
-
-    let domainDetail = card.core;
-    if (qCtx.topic === "love") {
-      domainDetail = card.love;
-    } else if (qCtx.topic === "career" || qCtx.topic === "wealth") {
-      domainDetail = card.career;
-    }
-
-    let stanceHint = "";
-    if (card.polarity === "positive") {
-      stanceHint = qCtx.isYesNo
-        ? "能量偏向肯定同順暢，對你問嘅方向有實質推動。"
-        : "屬於正面助力牌，代表有資源、善意或機會幫到手。";
-    } else if (card.polarity === "negative") {
-      stanceHint = qCtx.isYesNo
-        ? "提醒你中間會有阻力、變數或者未講清楚嘅地方，唔宜太快下重注。"
-        : "屬於提醒與警示位，指出問題癥結所在，避開呢個位反而可以保平安。";
-    } else {
-      stanceHint = "呢張牌本身偏向客觀描述人、事或轉折，好壞會視乎旁邊相鄰嘅牌點樣配合。";
-    }
-
-    if (!hasQ) {
-      return `${bridge}抽出「${card.name}」，指向「${card.nounPhrase}」：${domainDetail} ${stanceHint}`;
-    }
-
-    return `針對你問「${qCtx.raw}」（${qCtx.topicLabel}）：${bridge}出現「${card.name}」，意味住件事正圍繞「${card.nounPhrase}」運作——${domainDetail} ${stanceHint}（時間節奏：${card.timing}）`;
-  }
-
   function setDisplayMode(mode) {
     state.displayMode = mode;
     const isSpatial = mode === "spatial";
@@ -908,7 +825,7 @@
 
     // Build Pair Combinations
     els.analysisPairingsList.innerHTML = "";
-    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair);
+    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
 
     if (pairInsights.length > 0) {
       els.analysisPairingsBox.hidden = false;
@@ -970,7 +887,7 @@
     const qCtx = oracle.parseQuestion(els.questionInput.value);
     const positions = SPREAD_POSITIONS[state.spreadCount];
     const verdict = oracle.buildDirectVerdict(state.drawnCards, qCtx, interpretPair);
-    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair);
+    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
     const script = voiceStudio.buildSpokenScript(
       state.drawnCards,
       qCtx,
@@ -1069,7 +986,7 @@
     const qCtx = oracle.parseQuestion(els.questionInput.value);
     const positions = SPREAD_POSITIONS[state.spreadCount];
     const verdict = oracle.buildDirectVerdict(state.drawnCards, qCtx, interpretPair);
-    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair);
+    const pairInsights = oracle.getPairInsights(state.drawnCards, interpretPair, qCtx.topic);
 
     const count = state.drawnCards.length;
     const cols = count === 9 ? 3 : count;
@@ -1090,7 +1007,7 @@
     mCtx.font = '700 20px "Noto Serif TC", serif';
     blocks.push({
       type: "heading",
-      lines: ["重點快讀（Point Form）"],
+      lines: ["重點快讀（一眼睇明）"],
       lineHeight: 28,
       gapAfter: 8
     });
@@ -1125,7 +1042,7 @@
       mCtx.font = '700 19px "Noto Serif TC", serif';
       blocks.push({
         type: "heading",
-        lines: ["雙牌組合聯想"],
+        lines: ["白話雙牌串聯解讀"],
         lineHeight: 28,
         gapAfter: 6
       });
@@ -1144,7 +1061,7 @@
     mCtx.font = '700 19px "Noto Serif TC", serif';
     blocks.push({
       type: "heading",
-      lines: ["逐張對應解讀"],
+      lines: ["逐張白話解讀"],
       lineHeight: 28,
       gapAfter: 8
     });

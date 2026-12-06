@@ -55,9 +55,10 @@
     }
 
     drawn.forEach((card, idx) => {
-      const posName = positions[idx] || `第${idx + 1}位`;
-      const exp = explainFn(card, idx, drawn.length, qCtx, drawn);
-      parts.push(`喺${posName}嘅${card.name}：${exp.replace(/[【】「」]/g, "")} 建議你：${card.advice}`);
+      const posName = positions[idx] || `第${idx + 1}張`;
+      const rawExp = explainFn(card, idx, drawn.length, qCtx, drawn);
+      const cleanExp = rawExp.replace(/^【[^】]+】/, "").replace(/[【】「」]/g, "");
+      parts.push(`喺${posName}嘅${card.name}，${cleanExp} 建議你：${card.advice}`);
     });
 
     parts.push("以上就係今次雷諾曼牌陣嘅講解，希望幫到你搵到心安同清晰方向。");

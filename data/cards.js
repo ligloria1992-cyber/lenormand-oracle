@@ -879,42 +879,95 @@
 
   const CARD_MAP = Object.fromEntries(CARDS.map((card) => [card.id, card]));
 
+  const PLAIN_CUES = {
+    1: { plain: "好快有新消息或行動", love: "對方主動聯絡或約會", career: "新項目或面試好消息" },
+    2: { plain: "意外小好運同轉機", love: "相處輕鬆有小甜蜜", career: "臨時順手嘅好機會" },
+    3: { plain: "有距離或需要時間推進", love: "異地距離或拉開少少觀察", career: "跨界拓展或長線發展" },
+    4: { plain: "穩定安心嘅生活根基", love: "相處似屋企咁安穩踏實", career: "穩陣環境或固定班底" },
+    5: { plain: "慢慢紮根同長遠成長", love: "細水長流、需要耐心培養", career: "長期累積專業實力" },
+    6: { plain: "暫時未明朗、仲有疑慮", love: "猜疑忽冷忽熱、睇唔透對方", career: "方向未清、資訊仲係模糊" },
+    7: { plain: "要留神曲折位或暗湧", love: "關係複雜、有心計或第三者風險", career: "職場是非或隱藏陷阱" },
+    8: { plain: "舊階段正式結束再重來", love: "拖拉關係停落嚟或需要放下", career: "舊項目／舊做法正式結束" },
+    9: { plain: "開心邀請或滿意收穫", love: "互相有好感、甜言蜜語或約會", career: "受讚賞、得獎或好消息" },
+    10: { plain: "突然轉折或果斷切割", love: "突然冷淡鬧交或決定斬斷", career: "要果斷決定、切走多餘嘢" },
+    11: { plain: "反覆拗撬同高壓磨擦", love: "為同一件事不斷拗、情緒拉扯", career: "反覆修改、工作壓力大" },
+    12: { plain: "密集溝通同傾談交換意見", love: "多傾計傳訊、靠溝通試探", career: "開會傾合作、消息流通" },
+    13: { plain: "全新開始、仲喺起步階段", love: "新萌芽好感、單純唔計較", career: "新試點、由零開始學" },
+    14: { plain: "要醒目提防、咪輕易盡信", love: "對方有所保留、試探計較得失", career: "職場小心機、合約要睇清" },
+    15: { plain: "強勢主導力或背後支援", love: "保護欲強但小心變控制", career: "有老闆貴人撐腰或大資金" },
+    16: { plain: "睇清理想方向、充滿希望", love: "對未來有憧憬、彼此有共鳴", career: "目標清晰、有靈感方向" },
+    17: { plain: "迎來正面改變或更進一步", love: "關係升溫、準備行下一步", career: "轉變職位、迎來新氣象" },
+    18: { plain: "可靠朋友同真誠支持", love: "似朋友咁真誠陪住你", career: "信得過嘅拍檔或團隊幫手" },
+    19: { plain: "拉開距離、冷靜設好界線", love: "對方築起心牆、保持距離感", career: "大公司制度或獨立單打獨鬥" },
+    20: { plain: "社交聚會同公開互動場合", love: "聚會識新朋友或公開關係", career: "擴闊人脈、公開曝光推廣" },
+    21: { plain: "遇到阻滯、暫時行唔近", love: "冷戰隔膜、現實阻礙難突破", career: "項目卡住、要搵方法繞過難關" },
+    22: { plain: "企喺十字路口要作出選擇", love: "猶豫去定留、或者有兩個選擇", career: "要喺兩條跑道之間揀一條" },
+    23: { plain: "慢慢消耗精力同安全感", love: "胡思亂想、信心被小事磨蝕", career: "瑣碎損耗多、小心精力透支" },
+    24: { plain: "真心投入同熱情喜愛", love: "真心鍾意、互相吸引想親近", career: "做到真心鍾意、有熱情嘅事" },
+    25: { plain: "正式承諾、合作或約定", love: "確認關係、許下認真承諾", career: "簽訂合約、長遠合作落實" },
+    26: { plain: "仲有未公開嘅秘密或內情", love: "對方收埋心事、關係未公開", career: "仲要多做功課、細節未攤開" },
+    27: { plain: "書面訊息、電郵或正式回覆", love: "文字訊息表態、靠傳訊溝通", career: "Offer、文件或書面確認" },
+    28: { plain: "關鍵男性當事人嘅想法", love: "男方此刻心意同實際態度", career: "男性主角或重要男同事" },
+    29: { plain: "關鍵女性當事人嘅想法", love: "女方此刻心意同實際態度", career: "女性主角或重要女同事" },
+    30: { plain: "成熟平和、講求舒適穩定", love: "平靜舒服、細水長流嘅陪伴", career: "靠多年經驗、穩重處理" },
+    31: { plain: "徹底明朗、順利開心有成果", love: "心意明朗、相處開心有熱度", career: "成績亮眼、順利過關" },
+    32: { plain: "情感細膩、浪漫但易多諗", love: "浪漫心動但情緒跟住起伏", career: "靠創意、名氣同靈感發揮" },
+    33: { plain: "搵到關鍵答案同突破方法", love: "打開心門、搵到改善關係關鍵", career: "掌握核心鑰匙、問題有解" },
+    34: { plain: "金錢資源流動、選擇多", love: "相處自由隨性、唔想受綁住", career: "收入增加、生意資金流動" },
+    35: { plain: "定落嚟、安穩可靠唔動搖", love: "穩定踏實、唔會輕易改變心意", career: "工作穩陣、長期位置坐得住" },
+    36: { plain: "承擔壓力、需要耐心過關", love: "背負現實壓力或情緒考驗", career: "責任重壓力大、撐過就見功" }
+  };
+
+  function getPlainCue(card, topic) {
+    if (!card) return "";
+    const entry = PLAIN_CUES[card.id];
+    if (!entry) return card.keywords ? card.keywords.slice(0, 2).join("、") : card.name;
+    if (topic === "love") return entry.love;
+    if (topic === "career" || topic === "wealth") return entry.career;
+    return entry.plain;
+  }
+
   /**
-   * Build a curated or dynamically synthesized Lenormand pair interpretation.
-   * In Lenormand, Card A serves as the subject/theme and Card B modifies or directs it.
+   * Build a curated or dynamically synthesized Lenormand pair interpretation
+   * in plain, conversational Hong Kong Cantonese.
    */
-  function interpretPair(cardA, cardB) {
+  function interpretPair(cardA, cardB, topic) {
     if (!cardA || !cardB) return "";
 
+    const loveWords = /愛|情|戀|伴侶|感情|結婚|婚姻|桃花|心動|好感|約會|對方|關係|冷戰|承諾|第三者|曖昧|分手/;
     const directHit = (cardA.pairings || []).find((p) => p.target === cardB.id);
-    if (directHit) {
+    if (directHit && (topic !== "love" || loveWords.test(directHit.meaning))) {
       return `${cardA.name} ＋ ${cardB.name}：${directHit.meaning}`;
     }
 
     const reverseHit = (cardB.pairings || []).find((p) => p.target === cardA.id);
-    if (reverseHit) {
-      return `${cardA.name} ＋ ${cardB.name}：${reverseHit.meaning}（由「${cardA.name}」帶出「${cardB.name}」嘅核心動向。）`;
+    if (reverseHit && (topic !== "love" || loveWords.test(reverseHit.meaning))) {
+      return `${cardA.name} ＋ ${cardB.name}：${reverseHit.meaning}`;
     }
 
-    let dynamicBridge = "";
-    if (cardA.polarity === "negative" && cardB.polarity === "positive") {
-      dynamicBridge = `原本嘅考驗或變數正被轉化，情況朝好嘅方向鬆綁。`;
-    } else if (cardA.polarity === "positive" && cardB.polarity === "negative") {
-      dynamicBridge = `表面順暢之中仍有細節或阻力要提防，記得留一手準備。`;
+    const cueA = getPlainCue(cardA, topic);
+    const cueB = getPlainCue(cardB, topic);
+
+    let sentence = "";
+    if (cardA.polarity === "positive" && cardB.polarity === "negative") {
+      sentence = `一開始有「${cueA}」，但要留意之後容易變成「${cueB}」，記得早啲溝通唔好拖。`;
+    } else if (cardA.polarity === "negative" && cardB.polarity === "positive") {
+      sentence = `雖然前面係「${cueA}」，但接下來會慢慢轉向「${cueB}」，事情有好轉空間。`;
     } else if (cardA.polarity === "positive" && cardB.polarity === "positive") {
-      dynamicBridge = `兩股正面能量疊加，推動事情順水推舟、更容易見到成果。`;
+      sentence = `由「${cueA}」順住帶出「${cueB}」，兩張加埋方向相當正面順利。`;
     } else if (cardA.polarity === "negative" && cardB.polarity === "negative") {
-      dynamicBridge = `雙重提醒你放慢腳步，先拆解眼前問題再決定下一步。`;
+      sentence = `「${cueA}」加上「${cueB}」，代表呢段時間阻滯同壓力偏高，先解決眼前問題唔好硬衝。`;
     } else {
-      dynamicBridge = `主題同環境互相牽引，結果好大程度取決於你點樣回應。`;
+      sentence = `由「${cueA}」慢慢帶出「${cueB}」，接下來點發展要睇雙方實際點回應。`;
     }
 
-    return `${cardA.name} ＋ ${cardB.name}：圍繞「${cardA.nounPhrase}」，將會${cardB.modifierPhrase}。${dynamicBridge}`;
+    return `${cardA.name} ＋ ${cardB.name}：${sentence}`;
   }
 
   global.LenormandData = {
     cards: CARDS,
     cardMap: CARD_MAP,
+    getPlainCue,
     interpretPair
   };
 })(window);
