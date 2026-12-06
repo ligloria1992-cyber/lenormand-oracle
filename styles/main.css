@@ -1316,8 +1316,7 @@ button:disabled {
   color: var(--ink-dark-muted);
 }
 
-.voice-select,
-.gemini-input {
+.voice-select {
   padding: 0.38rem 0.65rem;
   border-radius: 6px;
   border: 1px solid rgba(154, 121, 54, 0.42);
@@ -1325,11 +1324,7 @@ button:disabled {
   color: var(--ink-dark);
   font-family: var(--font-serif);
   font-size: 0.85rem;
-}
-
-.gemini-input {
-  flex: 1 1 220px;
-  min-width: 180px;
+  max-width: 260px;
 }
 
 .voice-status {
@@ -1337,47 +1332,6 @@ button:disabled {
   font-size: 0.86rem;
   color: #6b4e1e;
   font-weight: 600;
-}
-
-.gemini-config-panel {
-  padding-top: 0.7rem;
-  border-top: 1px dashed rgba(154, 121, 54, 0.36);
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.gemini-config-note {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-dark-muted);
-  line-height: 1.55;
-}
-
-.gemini-config-note a {
-  color: #7a581d;
-  font-weight: 700;
-}
-
-.gemini-config-fields {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.gemini-ai-output {
-  padding: 0.85rem 1rem;
-  border-radius: 6px;
-  background: rgba(200, 169, 110, 0.14);
-  border: 1px solid rgba(176, 140, 74, 0.32);
-}
-
-.gemini-ai-text {
-  font-size: 0.94rem;
-  color: var(--ink-dark);
-  line-height: 1.72;
-  white-space: pre-wrap;
 }
 
 .verdict-callout {

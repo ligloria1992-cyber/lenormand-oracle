@@ -322,55 +322,22 @@
               <button type="button" id="btn-speak-reading" class="btn-gold-pill btn-sm">
                 ▶ 語音講解（朗讀筆記）
               </button>
+              <label class="voice-rate-label" for="voice-select">
+                聲線
+                <select id="voice-select" class="voice-select">
+                  <option value="">自動揀選最自然粵語／中文聲線</option>
+                </select>
+              </label>
               <label class="voice-rate-label" for="voice-rate-select">
                 語速
                 <select id="voice-rate-select" class="voice-select">
-                  <option value="0.86">柔和慢速</option>
-                  <option value="0.96" selected>自然標準</option>
-                  <option value="1.1">稍快</option>
+                  <option value="0.84">柔和慢速</option>
+                  <option value="0.92" selected>自然柔和</option>
+                  <option value="1.05">稍快</option>
                 </select>
               </label>
-              <button type="button" id="btn-gemini-voice" class="btn-dark-outline btn-sm">
-                ✦ Google AI Studio 深度語音解牌
-              </button>
-              <button type="button" id="btn-toggle-gemini-config" class="btn-dark-outline btn-sm">
-                ⚙ AI Studio 設定
-              </button>
             </div>
             <p id="voice-status" class="voice-status" aria-live="polite" hidden></p>
-
-            <div id="gemini-config-panel" class="gemini-config-panel" hidden>
-              <p class="gemini-config-note">
-                如想使用 <strong>Google AI Studio（Gemini 2.5 Flash ＋ 語音合成）</strong> 生成更個人化嘅廣東話語音講解，可貼上你嘅 API Key（只儲存於你目前瀏覽器本機，唔會上傳或公開於 GitHub）。
-                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">前往 Google AI Studio 取得 Key</a>
-              </p>
-              <div class="gemini-config-fields">
-                <input
-                  id="gemini-api-key-input"
-                  type="password"
-                  class="gemini-input"
-                  placeholder="貼上 Google AI Studio API Key（AIza...）"
-                  autocomplete="off"
-                />
-                <select id="gemini-voice-select" class="voice-select" aria-label="選擇 Gemini 語音聲線">
-                  <option value="Aoede">Aoede（溫柔女聲）</option>
-                  <option value="Kore">Kore（沉穩女聲）</option>
-                  <option value="Zephyr">Zephyr（輕柔清亮）</option>
-                  <option value="Puck">Puck（自然男聲）</option>
-                </select>
-                <button type="button" id="btn-save-gemini-key" class="btn-gold-pill btn-sm">
-                  儲存設定
-                </button>
-                <button type="button" id="btn-clear-gemini-key" class="btn-dark-outline btn-sm">
-                  清除 Key
-                </button>
-              </div>
-            </div>
-
-            <div id="gemini-ai-output" class="gemini-ai-output" hidden>
-              <p class="verdict-section-tag">Google AI Studio 專屬解牌講稿</p>
-              <div id="gemini-ai-text" class="gemini-ai-text"></div>
-            </div>
           </div>
 
           <div id="analysis-verdict-box" class="verdict-callout">

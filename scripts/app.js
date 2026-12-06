@@ -114,17 +114,9 @@
     btnDrawAgain: document.getElementById("btn-draw-again"),
 
     btnSpeakReading: document.getElementById("btn-speak-reading"),
+    voiceSelect: document.getElementById("voice-select"),
     voiceRateSelect: document.getElementById("voice-rate-select"),
-    btnGeminiVoice: document.getElementById("btn-gemini-voice"),
-    btnToggleGeminiConfig: document.getElementById("btn-toggle-gemini-config"),
     voiceStatus: document.getElementById("voice-status"),
-    geminiConfigPanel: document.getElementById("gemini-config-panel"),
-    geminiApiKeyInput: document.getElementById("gemini-api-key-input"),
-    geminiVoiceSelect: document.getElementById("gemini-voice-select"),
-    btnSaveGeminiKey: document.getElementById("btn-save-gemini-key"),
-    btnClearGeminiKey: document.getElementById("btn-clear-gemini-key"),
-    geminiAiOutput: document.getElementById("gemini-ai-output"),
-    geminiAiText: document.getElementById("gemini-ai-text"),
 
     compendiumSearch: document.getElementById("compendium-search"),
     polarityChips: document.querySelectorAll(".filter-chip"),
@@ -968,6 +960,32 @@
     els.voiceStatus.hidden = false;
   }
 
+  function populateVoiceList() {
+    if (!voiceStudio || !els.voiceSelect) return;
+    const voices = voiceStudio.getChineseVoices();
+    const prev = els.voiceSelect.value;
+    els.voiceSelect.innerHTML = "";
+
+    if (voices.length === 0) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "系統預設語音";
+      els.voiceSelect.appendChild(opt);
+      return;
+    }
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement("option");
+      opt.value = v.voiceURI;
+      opt.textContent = idx === 0 ? `推薦・${v.name} (${v.lang})` : `${v.name} (${v.lang})`;
+      els.voiceSelect.appendChild(opt);
+    });
+
+    if (prev && voices.some((v) => v.voiceURI === prev)) {
+      els.voiceSelect.value = prev;
+    }
+  }
+
   function handleSpeakReading() {
     if (!voiceStudio || state.drawnCards.length === 0) return;
     if (voiceStudio.isSpeaking()) {
@@ -990,9 +1008,11 @@
       oracle.explainCardInQuestion
     );
 
-    const rate = Number(els.voiceRateSelect.value) || 0.96;
+    const rate = Number(els.voiceRateSelect.value) || 0.92;
+    const voiceURI = els.voiceSelect ? els.voiceSelect.value : "";
     voiceStudio.speakWithWebSpeech(script, {
       rate,
+      voiceURI,
       onDuckMusic: setMusicDucked,
       onStart: () => {
         els.btnSpeakReading.textContent = "■ 停止語音講解";
@@ -1005,56 +1025,6 @@
       onError: (errMsg) => {
         els.btnSpeakReading.textContent = "▶ 語音講解（朗讀筆記）";
         setVoiceStatusMessage(errMsg);
-      }
-    });
-  }
-
-  function handleGeminiVoiceReading() {
-    if (!voiceStudio || state.drawnCards.length === 0) return;
-
-    const apiKey = voiceStudio.getSavedApiKey();
-    if (!apiKey) {
-      els.geminiConfigPanel.hidden = false;
-      setVoiceStatusMessage("請先貼上你嘅 Google AI Studio API Key，儲存後即可生成 AI 深度語音講解（或者直接用左邊免費語音朗讀）。");
-      els.geminiApiKeyInput.focus();
-      return;
-    }
-
-    const qCtx = oracle.parseQuestion(els.questionInput.value);
-    const positions = SPREAD_POSITIONS[state.spreadCount];
-    const voiceName = els.geminiVoiceSelect.value || voiceStudio.getSavedVoice();
-    const rate = Number(els.voiceRateSelect.value) || 0.96;
-
-    els.btnGeminiVoice.disabled = true;
-    els.btnGeminiVoice.textContent = "正在生成 AI 語音⋯";
-    els.geminiAiOutput.hidden = true;
-
-    voiceStudio.runGeminiReadingAndVoice({
-      apiKey,
-      voiceName,
-      drawn: state.drawnCards,
-      qCtx,
-      positions,
-      rate,
-      onDuckMusic: setMusicDucked,
-      onStatus: (msg) => setVoiceStatusMessage(msg),
-      onTextReady: (aiText) => {
-        els.geminiAiText.textContent = aiText;
-        els.geminiAiOutput.hidden = false;
-      },
-      onAudioStart: () => {
-        els.btnSpeakReading.textContent = "■ 停止語音講解";
-      },
-      onAudioEnd: () => {
-        els.btnGeminiVoice.disabled = false;
-        els.btnGeminiVoice.textContent = "✦ Google AI Studio 深度語音解牌";
-        els.btnSpeakReading.textContent = "▶ 語音講解（朗讀筆記）";
-        setVoiceStatusMessage("Google AI Studio 語音講解完畢。");
-      },
-      onError: (errMsg) => {
-        els.btnGeminiVoice.disabled = false;
-        els.btnGeminiVoice.textContent = "✦ Google AI Studio 深度語音解牌";
-        setVoiceStatusMessage(`未能連線 Google AI Studio：${errMsg}`);
       }
     });
   }
@@ -1756,31 +1726,9 @@
     els.btnShareImage.addEventListener("click", exportReadingImage);
 
     els.btnSpeakReading.addEventListener("click", handleSpeakReading);
-    els.btnGeminiVoice.addEventListener("click", handleGeminiVoiceReading);
-    els.btnToggleGeminiConfig.addEventListener("click", () => {
-      els.geminiConfigPanel.hidden = !els.geminiConfigPanel.hidden;
-    });
-
-    els.btnSaveGeminiKey.addEventListener("click", () => {
-      const key = els.geminiApiKeyInput.value.trim();
-      const voice = els.geminiVoiceSelect.value;
-      if (voiceStudio) {
-        voiceStudio.saveApiKey(key);
-        voiceStudio.saveVoice(voice);
-      }
-      setVoiceStatusMessage(
-        key
-          ? "已儲存 Google AI Studio API Key（只存於你個人瀏覽器），而家可以撳「Google AI Studio 深度語音解牌」！"
-          : "未填寫 API Key。"
-      );
-      if (key) els.geminiConfigPanel.hidden = true;
-    });
-
-    els.btnClearGeminiKey.addEventListener("click", () => {
-      els.geminiApiKeyInput.value = "";
-      if (voiceStudio) voiceStudio.saveApiKey("");
-      setVoiceStatusMessage("已清除本機儲存嘅 API Key。");
-    });
+    if (global.speechSynthesis && "onvoiceschanged" in global.speechSynthesis) {
+      global.speechSynthesis.addEventListener("voiceschanged", populateVoiceList);
+    }
 
     els.btnGoDrawFromRecords.addEventListener("click", () => {
       switchView("reading");
@@ -1857,10 +1805,7 @@
 
   function init() {
     bindEvents();
-    if (voiceStudio) {
-      els.geminiApiKeyInput.value = voiceStudio.getSavedApiKey();
-      els.geminiVoiceSelect.value = voiceStudio.getSavedVoice();
-    }
+    populateVoiceList();
     setReadingStage("setup");
     renderCompendium();
     renderHistory();
