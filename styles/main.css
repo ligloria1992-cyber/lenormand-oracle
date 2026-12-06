@@ -1264,6 +1264,10 @@ button:disabled {
   gap: 1.35rem;
 }
 
+.analysis-header {
+  padding: 0 11rem;
+}
+
 .analysis-question {
   margin: 0.25rem 0 0;
   text-align: center;
@@ -1292,46 +1296,46 @@ button:disabled {
 }
 
 .voice-studio-bar {
-  background: rgba(255, 252, 245, 0.72);
-  border: 1px solid rgba(176, 140, 74, 0.38);
-  border-radius: 6px;
-  padding: 0.9rem 1.15rem;
+  position: absolute;
+  top: 1.55rem;
+  right: 1.75rem;
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  align-items: flex-end;
+  gap: 0.3rem;
 }
 
 .voice-controls-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem 0.75rem;
-}
-
-.voice-rate-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.84rem;
-  color: var(--ink-dark-muted);
-}
-
-.voice-select {
-  padding: 0.38rem 0.65rem;
-  border-radius: 6px;
-  border: 1px solid rgba(154, 121, 54, 0.42);
-  background: #fffdf8;
-  color: var(--ink-dark);
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  max-width: 260px;
+  justify-content: flex-end;
 }
 
 .voice-status {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   color: #6b4e1e;
   font-weight: 600;
+  text-align: right;
+  max-width: 210px;
+}
+
+@media (max-width: 768px) {
+  .analysis-header {
+    padding: 0;
+  }
+
+  .voice-studio-bar {
+    position: static;
+    align-items: center;
+    margin-top: -0.35rem;
+  }
+
+  .voice-status {
+    text-align: center;
+    max-width: none;
+  }
 }
 
 .verdict-callout {
