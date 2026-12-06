@@ -124,6 +124,11 @@
     analysisVerdictHeadline: document.getElementById("analysis-verdict-headline"),
     analysisVerdictBody: document.getElementById("analysis-verdict-body"),
     btnShareImage: document.getElementById("btn-share-image"),
+    btnShareWhatsapp: document.getElementById("btn-share-whatsapp"),
+    btnShareThreads: document.getElementById("btn-share-threads"),
+    btnShareNative: document.getElementById("btn-share-native"),
+    btnShareLink: document.getElementById("btn-share-link"),
+    shareFeedback: document.getElementById("share-feedback"),
     btnCopyPrompt: document.getElementById("btn-copy-prompt"),
     btnSaveReading: document.getElementById("btn-save-reading"),
     btnDrawAgain: document.getElementById("btn-draw-again"),
@@ -1129,8 +1134,8 @@
     return lines;
   }
 
-  async function exportReadingImage() {
-    if (state.drawnCards.length === 0) return;
+  async function buildReadingCanvas() {
+    if (state.drawnCards.length === 0) return null;
 
     const loadedImages = await Promise.all(
       state.drawnCards.map((c) => loadCardImageAsync(getCardImageUrl(c.id)))
@@ -1372,6 +1377,14 @@
     ctx.font = '400 15px "Noto Serif TC", serif';
     ctx.fillText("© Petit Lenormand · 傳統 36 張小雷諾曼牌占卜筆記", canvas.width / 2, canvas.height - 42);
 
+    return { canvas, qCtx };
+  }
+
+  async function exportReadingImage() {
+    const built = await buildReadingCanvas();
+    if (!built) return;
+    const { canvas, qCtx } = built;
+
     const link = document.createElement("a");
     link.download = `lenormand-${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
@@ -1380,6 +1393,159 @@
       spread_count: state.spreadCount,
       topic: qCtx.topic
     });
+  }
+
+  /* =========================================================
+     SOCIAL SHARING (WHATSAPP, THREADS, NATIVE IMAGE, URL LINK)
+     ========================================================= */
+  let shareFeedbackTimer = null;
+
+  function showShareFeedback(msg) {
+    if (!els.shareFeedback) return;
+    els.shareFeedback.textContent = msg;
+    els.shareFeedback.hidden = false;
+    if (shareFeedbackTimer) clearTimeout(shareFeedbackTimer);
+    shareFeedbackTimer = setTimeout(() => {
+      if (els.shareFeedback) els.shareFeedback.hidden = true;
+    }, 4500);
+  }
+
+  function buildShareUrl() {
+    const base =
+      global.location && global.location.origin && global.location.origin.startsWith("http")
+        ? `${global.location.origin}${global.location.pathname}`
+        : "https://lenormand-oracle-three.vercel.app/";
+    const params = new URLSearchParams();
+    params.set("view", "reading");
+    params.set("cards", state.drawnCards.map((c) => c.id).join(","));
+    const q = els.questionInput.value.trim();
+    if (q) params.set("q", q.slice(0, 120));
+    return `${base}?${params.toString()}`;
+  }
+
+  function buildShareText(platform) {
+    const qCtx = oracle.parseQuestion(els.questionInput.value);
+    const activeData = getActiveReadingData(qCtx);
+    const cardsLine = state.drawnCards
+      .map((c) => `${padCardNumber(c.id)} ${c.name}`)
+      .join(" → ");
+    const shortHeadline = (activeData.verdict.headline || "").replace(/^直白結論：|^直白回答：/, "");
+    const shareUrl = buildShareUrl();
+
+    const lines = ["✨ Petit Lenormand 瑪麗・雷諾曼占卜"];
+    if (qCtx.raw) {
+      lines.push(`問題：「${qCtx.raw}」`);
+    }
+    lines.push(`抽出牌面：${cardsLine}`);
+    if (shortHeadline) {
+      lines.push(`解牌結論：${shortHeadline}`);
+    }
+    lines.push(`👉 睇完整牌面／免費試抽：${shareUrl}`);
+    if (platform === "threads") {
+      lines.push("#雷諾曼占卜 #小雷諾曼 #心靈療癒");
+    }
+    return lines.join("\n");
+  }
+
+  function writeClipboardText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard
+        .writeText(text)
+        .then(() => true)
+        .catch(() => copyTextFallback(text));
+    }
+    return Promise.resolve(copyTextFallback(text));
+  }
+
+  function handleShareWhatsApp() {
+    if (state.drawnCards.length === 0) return;
+    const qCtx = oracle.parseQuestion(els.questionInput.value);
+    const text = buildShareText("whatsapp");
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    global.open(waUrl, "_blank", "noopener,noreferrer");
+    showShareFeedback("已開啟 WhatsApp 分享視窗！");
+    pushGtmEvent("reading_shared", {
+      channel: "whatsapp",
+      spread_count: state.spreadCount,
+      topic: qCtx.topic
+    });
+  }
+
+  function handleShareThreads() {
+    if (state.drawnCards.length === 0) return;
+    const qCtx = oracle.parseQuestion(els.questionInput.value);
+    const text = buildShareText("threads");
+    const threadsUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`;
+    global.open(threadsUrl, "_blank", "noopener,noreferrer");
+    showShareFeedback("已開啟 Threads 發文視窗！");
+    pushGtmEvent("reading_shared", {
+      channel: "threads",
+      spread_count: state.spreadCount,
+      topic: qCtx.topic
+    });
+  }
+
+  async function handleShareNativeImage() {
+    if (state.drawnCards.length === 0) return;
+    const built = await buildReadingCanvas();
+    if (!built) return;
+    const { canvas, qCtx } = built;
+    const text = buildShareText("whatsapp");
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (blob && typeof File === "function") {
+      const file = new File([blob], `lenormand-${Date.now()}.png`, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: "Petit Lenormand 瑪麗・雷諾曼占卜牌面",
+            text,
+            files: [file]
+          });
+          showShareFeedback("已開啟系統分享，可直接傳送牌面圖卡！");
+          pushGtmEvent("reading_shared", {
+            channel: "native_image",
+            spread_count: state.spreadCount,
+            topic: qCtx.topic
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+    }
+
+    // Desktop fallback: download PNG image + copy caption & share link
+    const link = document.createElement("a");
+    link.download = `lenormand-${Date.now()}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    await writeClipboardText(text);
+    showShareFeedback("已下載牌面圖卡並複製分享文字，可直接貼上 WhatsApp / Threads / IG！");
+    pushGtmEvent("reading_shared", {
+      channel: "image_fallback",
+      spread_count: state.spreadCount,
+      topic: qCtx.topic
+    });
+  }
+
+  async function handleCopyShareLink() {
+    if (state.drawnCards.length === 0) return;
+    const qCtx = oracle.parseQuestion(els.questionInput.value);
+    const shareUrl = buildShareUrl();
+    const ok = await writeClipboardText(shareUrl);
+    showShareFeedback(
+      ok
+        ? "已複製專屬牌面連結！朋友點開就會見到你抽到嘅牌陣。"
+        : "複製失敗，請手動複製網址列連結。"
+    );
+    if (ok) {
+      pushGtmEvent("reading_shared", {
+        channel: "copy_link",
+        spread_count: state.spreadCount,
+        topic: qCtx.topic
+      });
+    }
   }
 
   /* =========================================================
@@ -1767,6 +1933,10 @@
     els.btnSaveReading.addEventListener("click", handleSaveReading);
     els.btnCopyPrompt.addEventListener("click", handleCopyPrompt);
     els.btnShareImage.addEventListener("click", exportReadingImage);
+    if (els.btnShareWhatsapp) els.btnShareWhatsapp.addEventListener("click", handleShareWhatsApp);
+    if (els.btnShareThreads) els.btnShareThreads.addEventListener("click", handleShareThreads);
+    if (els.btnShareNative) els.btnShareNative.addEventListener("click", handleShareNativeImage);
+    if (els.btnShareLink) els.btnShareLink.addEventListener("click", handleCopyShareLink);
 
     els.btnSpeakReading.addEventListener("click", handleSpeakReading);
     if (els.btnRetryAi) {
@@ -1863,6 +2033,27 @@
     renderHistory();
 
     const params = new URLSearchParams(global.location.search);
+    const sharedCardsParam = params.get("cards");
+    if (sharedCardsParam) {
+      const parsedIds = sharedCardsParam
+        .split(",")
+        .map((n) => Number(n.trim()))
+        .filter((id, i, arr) => Number.isInteger(id) && cardMap[id] && arr.indexOf(id) === i);
+      if ([1, 3, 5, 9].includes(parsedIds.length)) {
+        const sharedQuestion = (params.get("q") || "").trim().slice(0, 120);
+        dismissSplash("reading");
+        restoreRecordToReading({
+          spreadCount: parsedIds.length,
+          cardIds: parsedIds,
+          question: sharedQuestion || "日常靜心指引"
+        });
+        els.drawQuestionEcho.textContent = sharedQuestion
+          ? `朋友分享嘅牌陣：「${sharedQuestion}」`
+          : "朋友分享嘅雷諾曼牌陣";
+        return;
+      }
+    }
+
     const initialView = params.get("view");
     if (initialView && ["reading", "compendium", "records"].includes(initialView)) {
       dismissSplash(initialView);

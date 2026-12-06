@@ -2443,3 +2443,89 @@ button:disabled {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.55; }
 }
+
+/* Social Share Bar (WhatsApp / Threads / Native Image / Link) */
+.share-social-box {
+  margin: 1.5rem 0 0.75rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 116, 48, 0.28);
+  background: rgba(154, 116, 48, 0.06);
+  text-align: center;
+}
+
+.share-social-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5b3e11;
+}
+
+.share-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.btn-share-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(107, 78, 22, 0.36);
+  background: #fffdf8;
+  color: #3d2c11;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn-share-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 19, 10, 0.12);
+  background: #fbf3e2;
+}
+
+.btn-share-chip.is-whatsapp {
+  background: #1f6f4a;
+  border-color: #195b3c;
+  color: #f8f5ec;
+}
+
+.btn-share-chip.is-whatsapp:hover {
+  background: #185c3c;
+}
+
+.btn-share-chip.is-threads {
+  background: #1c2029;
+  border-color: #14171f;
+  color: #f4efe3;
+}
+
+.btn-share-chip.is-threads:hover {
+  background: #2b313f;
+}
+
+.btn-share-chip.is-native {
+  background: linear-gradient(135deg, #c69a4b, #a87b2d);
+  border-color: #936922;
+  color: #1a140a;
+}
+
+.btn-share-chip.is-native:hover {
+  background: linear-gradient(135deg, #d3a95a, #b58737);
+}
+
+.share-feedback {
+  margin: 0.65rem 0 0;
+  font-size: 0.83rem;
+  color: #5a4012;
+  font-weight: 500;
+}
