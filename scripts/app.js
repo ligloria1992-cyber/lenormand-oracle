@@ -1931,8 +1931,8 @@
     els.btnRestartReading.addEventListener("click", () => setReadingStage("setup"));
     els.btnDrawAgain.addEventListener("click", () => setReadingStage("setup"));
     els.btnSaveReading.addEventListener("click", handleSaveReading);
-    els.btnCopyPrompt.addEventListener("click", handleCopyPrompt);
-    els.btnShareImage.addEventListener("click", exportReadingImage);
+    if (els.btnCopyPrompt) els.btnCopyPrompt.addEventListener("click", handleCopyPrompt);
+    if (els.btnShareImage) els.btnShareImage.addEventListener("click", exportReadingImage);
     if (els.btnShareWhatsapp) els.btnShareWhatsapp.addEventListener("click", handleShareWhatsApp);
     if (els.btnShareThreads) els.btnShareThreads.addEventListener("click", handleShareThreads);
     if (els.btnShareNative) els.btnShareNative.addEventListener("click", handleShareNativeImage);
