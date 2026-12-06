@@ -114,8 +114,6 @@
     btnDrawAgain: document.getElementById("btn-draw-again"),
 
     btnSpeakReading: document.getElementById("btn-speak-reading"),
-    voiceSelect: document.getElementById("voice-select"),
-    voiceRateSelect: document.getElementById("voice-rate-select"),
     voiceStatus: document.getElementById("voice-status"),
 
     compendiumSearch: document.getElementById("compendium-search"),
@@ -960,32 +958,6 @@
     els.voiceStatus.hidden = false;
   }
 
-  function populateVoiceList() {
-    if (!voiceStudio || !els.voiceSelect) return;
-    const voices = voiceStudio.getChineseVoices();
-    const prev = els.voiceSelect.value;
-    els.voiceSelect.innerHTML = "";
-
-    if (voices.length === 0) {
-      const opt = document.createElement("option");
-      opt.value = "";
-      opt.textContent = "系統預設語音";
-      els.voiceSelect.appendChild(opt);
-      return;
-    }
-
-    voices.forEach((v, idx) => {
-      const opt = document.createElement("option");
-      opt.value = v.voiceURI;
-      opt.textContent = idx === 0 ? `推薦・${v.name} (${v.lang})` : `${v.name} (${v.lang})`;
-      els.voiceSelect.appendChild(opt);
-    });
-
-    if (prev && voices.some((v) => v.voiceURI === prev)) {
-      els.voiceSelect.value = prev;
-    }
-  }
-
   function handleSpeakReading() {
     if (!voiceStudio || state.drawnCards.length === 0) return;
     if (voiceStudio.isSpeaking()) {
@@ -1008,11 +980,8 @@
       oracle.explainCardInQuestion
     );
 
-    const rate = Number(els.voiceRateSelect.value) || 0.92;
-    const voiceURI = els.voiceSelect ? els.voiceSelect.value : "";
     voiceStudio.speakWithWebSpeech(script, {
-      rate,
-      voiceURI,
+      rate: 0.92,
       onDuckMusic: setMusicDucked,
       onStart: () => {
         els.btnSpeakReading.textContent = "■ 停止語音講解";
@@ -1726,9 +1695,6 @@
     els.btnShareImage.addEventListener("click", exportReadingImage);
 
     els.btnSpeakReading.addEventListener("click", handleSpeakReading);
-    if (global.speechSynthesis && "onvoiceschanged" in global.speechSynthesis) {
-      global.speechSynthesis.addEventListener("voiceschanged", populateVoiceList);
-    }
 
     els.btnGoDrawFromRecords.addEventListener("click", () => {
       switchView("reading");
@@ -1805,7 +1771,6 @@
 
   function init() {
     bindEvents();
-    populateVoiceList();
     setReadingStage("setup");
     renderCompendium();
     renderHistory();
