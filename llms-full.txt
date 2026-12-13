@@ -371,4 +371,18 @@ Source URL: https://lenormand-oracle-three.vercel.app/privacy.html
 
 說明神諭室理念、本機瀏覽器 `localStorage` 私隱保護（不上傳提問資料）、Google Tag Manager（`GTM-MF8T78XB`）與第三方廣告 Cookie 披露，以及占卜僅作自我覺察參考之免責聲明。
 
+---
+
+## Page 8：雷諾曼復合占卜全攻略
+Source URL: https://lenormand-oracle-three.vercel.app/reconcile-reading.html
+
+拆解前任會唔會主動聯絡、斷聯破冰 8 張關鍵牌（騎士、信件、鳥、鑰匙、愛心、花束、鸛、戒指）與 6 張警訊牌（棺材、鐮刀、山、高塔、雲、十字架），以及 8 組復合經典雙牌組合白話解讀與 FAQ。
+
+---
+
+## Page 9：小雷諾曼雙牌組合速查表（30 組）
+Source URL: https://lenormand-oracle-three.vercel.app/pairings-guide.html
+
+整理 30 組高頻小雷諾曼雙牌組合白話速查表，涵蓋愛情與曖昧（12 組）、復合與溝通轉折（6 組）及事業轉工與財運（12 組），並解釋雙牌順序法則與 3 牌／9 宮格配對方法。
+
 © 2026 PETIT LENORMAND · 傳統 36 張小雷諾曼占卡・心靈療癒 Healing・人生方向・事業感情預測

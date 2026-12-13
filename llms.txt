@@ -29,6 +29,8 @@
 ## 專題教學與政策頁面（Static Guides & Policy）
 
 - [小雷諾曼 36 張牌義完整百科](https://lenormand-oracle-three.vercel.app/cards-guide.html): 靜態完整收錄 01 騎士至 36 十字架之撲克對應、愛情、事業財運、建議與時間節奏。
-- [雷諾曼愛情占卜攻略](https://lenormand-oracle-three.vercel.app/love-reading.html): 講解如何提問愛情與復合問題、10 張關鍵愛情牌及白話雙牌愛情組合示範。
+- [小雷諾曼雙牌組合速查表（30 組）](https://lenormand-oracle-three.vercel.app/pairings-guide.html): 精選 30 組最高頻愛情、復合與事業財運雙牌組合廣東話白話解析。
+- [雷諾曼愛情占卜攻略](https://lenormand-oracle-three.vercel.app/love-reading.html): 講解如何提問愛情與曖昧問題、10 張關鍵愛情牌及白話雙牌愛情組合示範。
+- [雷諾曼復合占卜全攻略](https://lenormand-oracle-three.vercel.app/reconcile-reading.html): 拆解斷聯前任主動聯絡訊號、8 張破冰好牌、6 張警訊牌及 8 組復合經典搭配。
 - [雷諾曼事業占卜與心靈療癒指南](https://lenormand-oracle-three.vercel.app/career-reading.html): 解析轉工面試、財運組合及每日一牌 5 分鐘心靈療癒（Healing）靜心步驟。
 - [關於神諭室・私隱政策與免責聲明](https://lenormand-oracle-three.vercel.app/privacy.html): 說明 Cookie、GTM 統計、瀏覽器本機 `localStorage` 私隱保護及占卜內容僅供參考之免責聲明。
