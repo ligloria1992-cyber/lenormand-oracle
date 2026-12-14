@@ -6,8 +6,8 @@
 
 ---
 
-## Page 1：抽牌占卜室（Reading Room）
-Source URL: https://lenormand-oracle-three.vercel.app/?view=reading
+## Page 1：免費線上雷諾曼占卜室（Reading Room）
+Source URL: https://lenormand-oracle-three.vercel.app/
 
 Stargazer Parlour Edition · Le Jeu de Mlle Lenormand · 36 Cartes
 瑪麗・雷諾曼三十六牌神諭室
@@ -43,8 +43,8 @@ Stargazer Parlour Edition · Le Jeu de Mlle Lenormand · 36 Cartes
 
 ---
 
-## Page 2：小雷諾曼三十六牌圖鑑（Galerie des 36 Cartes）
-Source URL: https://lenormand-oracle-three.vercel.app/?view=compendium
+## Page 2：小雷諾曼三十六牌圖鑑百科（Galerie des 36 Cartes）
+Source URL: https://lenormand-oracle-three.vercel.app/cards-guide.html
 
 收錄全部 36 張古典小雷諾曼牌（01 騎士至 36 十字架），支援依牌名、法文、關鍵字、編號（1–36）、撲克花色（♥ 紅心、♦ 方塊、♣ 梅花、♠ 黑桃）及吉凶屬性（✦ 吉兆、◈ 中性／人物、▲ 警示／考驗）即時篩選查閱。
 
@@ -338,8 +338,8 @@ Source URL: https://lenormand-oracle-three.vercel.app/?view=compendium
 
 ---
 
-## Page 3：占卜紀錄（Registre）
-Source URL: https://lenormand-oracle-three.vercel.app/?view=records
+## Page 3：本機占卜紀錄功能（Registre，整合於首頁）
+Source URL: https://lenormand-oracle-three.vercel.app/
 
 紀錄只儲存於你目前嘅瀏覽器本機內（最多保留 30 筆）。完成一次抽牌後點擊「儲存至占卜紀錄」，即可在此頁查看歷史提問、抽出牌名序列與時間，並支援一鍵重開當時牌陣或清除全部紀錄。
 
@@ -380,9 +380,63 @@ Source URL: https://lenormand-oracle-three.vercel.app/reconcile-reading.html
 
 ---
 
-## Page 9：小雷諾曼雙牌組合速查表（30 組）
+## Page 9：小雷諾曼雙牌組合速查表
 Source URL: https://lenormand-oracle-three.vercel.app/pairings-guide.html
 
-整理 30 組高頻小雷諾曼雙牌組合白話速查表，涵蓋愛情與曖昧（12 組）、復合與溝通轉折（6 組）及事業轉工與財運（12 組），並解釋雙牌順序法則與 3 牌／9 宮格配對方法。
+整理高頻小雷諾曼雙牌組合白話速查表，涵蓋愛情與曖昧、復合與溝通轉折及事業轉工與財運，並解釋雙牌順序法則與 3 牌／9 宮格配對方法。
+
+---
+
+## Page 10：雷諾曼是非題占卜（Yes/No 免費抽牌與吉凶對照表）
+Source URL: https://lenormand-oracle-three.vercel.app/yes-no-reading.html
+
+提供免費 1 張小雷諾曼是非題即時抽牌工具，依每張牌的吉兆（Yes）、警示（No）與中性／視情況屬性給予白話解讀，並完整列出 01 騎士至 36 十字架的是非傾向對照表與常見提問 FAQ。
+
+---
+
+## Page 11：雷諾曼 vs 塔羅牌分別與新手入門指南
+Source URL: https://lenormand-oracle-three.vercel.app/lenormand-vs-tarot.html
+
+完整比較 36 張小雷諾曼牌與 78 張塔羅牌的差異：牌數結構、不設正逆位規則、事件預測與心理探索定位、讀牌詞組邏輯及新手零基礎入門步驟。
+
+---
+
+## 36 張獨立牌義專頁索引（Individual Card Pages）
+- 01 騎士（The Rider）：https://lenormand-oracle-three.vercel.app/cards/01-rider.html
+- 02 四葉草／幸運草（The Clover）：https://lenormand-oracle-three.vercel.app/cards/02-clover.html
+- 03 船（The Ship）：https://lenormand-oracle-three.vercel.app/cards/03-ship.html
+- 04 房子（The House）：https://lenormand-oracle-three.vercel.app/cards/04-house.html
+- 05 樹（The Tree）：https://lenormand-oracle-three.vercel.app/cards/05-tree.html
+- 06 雲（The Clouds）：https://lenormand-oracle-three.vercel.app/cards/06-clouds.html
+- 07 蛇（The Snake）：https://lenormand-oracle-three.vercel.app/cards/07-snake.html
+- 08 棺材（The Coffin）：https://lenormand-oracle-three.vercel.app/cards/08-coffin.html
+- 09 花束（The Bouquet）：https://lenormand-oracle-three.vercel.app/cards/09-bouquet.html
+- 10 鐮刀（The Scythe）：https://lenormand-oracle-three.vercel.app/cards/10-scythe.html
+- 11 鞭子（The Whip）：https://lenormand-oracle-three.vercel.app/cards/11-whip.html
+- 12 鳥（The Birds）：https://lenormand-oracle-three.vercel.app/cards/12-birds.html
+- 13 孩子（The Child）：https://lenormand-oracle-three.vercel.app/cards/13-child.html
+- 14 狐狸（The Fox）：https://lenormand-oracle-three.vercel.app/cards/14-fox.html
+- 15 熊（The Bear）：https://lenormand-oracle-three.vercel.app/cards/15-bear.html
+- 16 星星（The Stars）：https://lenormand-oracle-three.vercel.app/cards/16-stars.html
+- 17 鸛（The Stork）：https://lenormand-oracle-three.vercel.app/cards/17-stork.html
+- 18 狗（The Dog）：https://lenormand-oracle-three.vercel.app/cards/18-dog.html
+- 19 高塔（The Tower）：https://lenormand-oracle-three.vercel.app/cards/19-tower.html
+- 20 花園（The Garden）：https://lenormand-oracle-three.vercel.app/cards/20-garden.html
+- 21 山（The Mountain）：https://lenormand-oracle-three.vercel.app/cards/21-mountain.html
+- 22 十字路口／道路（The Crossroads）：https://lenormand-oracle-three.vercel.app/cards/22-crossroads.html
+- 23 老鼠（The Mice）：https://lenormand-oracle-three.vercel.app/cards/23-mice.html
+- 24 愛心／心（The Heart）：https://lenormand-oracle-three.vercel.app/cards/24-heart.html
+- 25 戒指（The Ring）：https://lenormand-oracle-three.vercel.app/cards/25-ring.html
+- 26 書（The Book）：https://lenormand-oracle-three.vercel.app/cards/26-book.html
+- 27 信件／信（The Letter）：https://lenormand-oracle-three.vercel.app/cards/27-letter.html
+- 28 紳士／男人（The Gentleman）：https://lenormand-oracle-three.vercel.app/cards/28-gentleman.html
+- 29 淑女／女人（The Lady）：https://lenormand-oracle-three.vercel.app/cards/29-lady.html
+- 30 百合（The Lilies）：https://lenormand-oracle-three.vercel.app/cards/30-lilies.html
+- 31 太陽（The Sun）：https://lenormand-oracle-three.vercel.app/cards/31-sun.html
+- 32 月亮（The Moon）：https://lenormand-oracle-three.vercel.app/cards/32-moon.html
+- 33 鑰匙（The Key）：https://lenormand-oracle-three.vercel.app/cards/33-key.html
+- 34 魚（The Fish）：https://lenormand-oracle-three.vercel.app/cards/34-fish.html
+- 35 錨（The Anchor）：https://lenormand-oracle-three.vercel.app/cards/35-anchor.html
+- 36 十字架（The Cross）：https://lenormand-oracle-three.vercel.app/cards/36-cross.html
 
 © 2026 PETIT LENORMAND · 傳統 36 張小雷諾曼占卡・心靈療癒 Healing・人生方向・事業感情預測

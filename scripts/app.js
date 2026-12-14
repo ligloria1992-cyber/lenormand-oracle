@@ -224,6 +224,8 @@
     img.className = "card-painting";
     img.src = getCardImageUrl(card.id);
     img.alt = `${padCardNumber(card.id)} ${card.name}（${card.en}）`;
+    img.width = 268;
+    img.height = 405;
     img.loading = "lazy";
     img.decoding = "async";
 
@@ -1997,13 +1999,6 @@
         els.guideModal.close();
         els.btnOpenGuide.focus();
       }
-    });
-
-    document.querySelectorAll(".seo-card-jump").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = Number(btn.dataset.cardId);
-        if (id) openCardModal(id, btn);
-      });
     });
   }
 

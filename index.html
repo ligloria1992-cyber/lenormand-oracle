@@ -9,10 +9,10 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>免費線上雷諾曼占卜｜Petit Lenormand 瑪麗神諭室・愛情事業預測・心靈療癒</title>
+  <title>免費雷諾曼占卜｜線上36張小雷諾曼抽牌・愛情復合・是非題與白話解牌</title>
   <meta
     name="description"
-    content="免費線上雷諾曼占卜（Petit Lenormand）網站，提供 36 張傳統小雷諾曼抽牌、愛情曖昧復合占卜、轉工事業預測、人生方向指引及每日一牌心靈療癒（Healing），配 18 世紀油畫牌面與廣東話白話解牌。"
+    content="免註冊免費線上雷諾曼占卜（Petit Lenormand）：支援每日一牌、三牌故事線、五牌十字與九宮格，專解愛情曖昧、前任復合、轉工財運，附 18 世紀油畫牌面與粵語／繁體白話解讀。"
   />
   <meta
     name="keywords"
@@ -34,14 +34,14 @@
     property="og:description"
     content="經典 36 張小雷諾曼牌線上占卡與圖鑑百科，提供心靈療癒（Healing）、人生方向指引及事業感情預測。"
   />
-  <meta property="og:image" content="https://lenormand-oracle-three.vercel.app/assets/tapestry-bg.jpg" />
+  <meta property="og:image" content="https://lenormand-oracle-three.vercel.app/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Petit Lenormand 瑪麗・雷諾曼神諭室｜心靈療癒・人生方向・事業感情預測" />
   <meta
     name="twitter:description"
     content="36 張 18 世紀油畫小雷諾曼牌線上占卡：心靈療癒 Healing、人生方向指引與事業感情預測。"
   />
-  <meta name="twitter:image" content="https://lenormand-oracle-three.vercel.app/assets/tapestry-bg.jpg" />
+  <meta name="twitter:image" content="https://lenormand-oracle-three.vercel.app/assets/og-cover.jpg" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -52,10 +52,20 @@
           "name": "Petit Lenormand 瑪麗・雷諾曼神諭室",
           "alternateName": "Mary Lenormand Oracle Studio",
           "url": "https://lenormand-oracle-three.vercel.app/",
-          "logo": "https://lenormand-oracle-three.vercel.app/assets/favicon.svg",
+          "logo": "https://lenormand-oracle-three.vercel.app/assets/logo-192.png",
           "description": "線上 36 張傳統小雷諾曼占卡、心靈療癒（Healing）、人生方向指引及事業感情預測網站。",
           "areaServed": ["HK", "TW", "Global"],
           "availableLanguage": ["zh-HK", "zh-Hant", "en", "fr"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://lenormand-oracle-three.vercel.app/#website",
+          "name": "Petit Lenormand 瑪麗・雷諾曼神諭室",
+          "url": "https://lenormand-oracle-three.vercel.app/",
+          "inLanguage": ["zh-HK", "zh-Hant"],
+          "publisher": {
+            "@id": "https://lenormand-oracle-three.vercel.app/#organization"
+          }
         },
         {
           "@type": ["WebApplication", "Service"],
@@ -117,12 +127,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;700;900&display=swap"
-    rel="stylesheet"
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@500;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
   />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@500;700&display=swap"
+    />
+  </noscript>
   <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body class="is-splash-active">
+<body>
   <a class="skip-link" href="#main-content">跳至主要內容</a>
 
   <!-- Full-bleed woven tapestry backdrop + dark atmospheric scrim -->
@@ -130,7 +148,7 @@
   <div class="tapestry-scrim" aria-hidden="true"></div>
 
   <!-- SPLASH ENTRANCE PLAQUE -->
-  <section id="splash-screen" class="splash-overlay" aria-label="歡迎進入雷諾曼神諭室">
+  <section id="splash-screen" class="splash-overlay is-hidden" aria-label="歡迎進入雷諾曼神諭室">
     <div class="splash-plaque">
       <div class="splash-plaque-inner">
         <p class="splash-eyebrow">Stargazer Parlour Edition</p>
@@ -229,7 +247,7 @@
       <div id="stage-setup" class="reading-stage is-active">
         <div class="setup-header">
           <p class="stage-eyebrow-fr">Tirage des Cartes</p>
-          <h1 class="stage-heading">免費線上雷諾曼占卜・靜心選牌</h1>
+          <h1 class="stage-heading">免費線上雷諾曼占卜｜36 張小雷諾曼抽牌與白話解牌</h1>
           <div class="diamond-rule" aria-hidden="true"><span>◆</span></div>
         </div>
 
@@ -671,6 +689,7 @@
 
     <!-- SEO-FRIENDLY EDITORIAL OVERVIEW, FAQ & 36-CARD INDEX -->
     <section class="seo-editorial-section" aria-label="雷諾曼占卡簡介、常見問題與 36 張牌索引">
+      <h2 class="seo-section-heading">小雷諾曼線上占卜特色與 36 張牌義速查</h2>
       <div class="seo-pillars">
         <article class="seo-pillar">
           <h3>心靈療癒・Healing</h3>
@@ -689,9 +708,11 @@
       <div class="seo-quick-links" aria-label="雷諾曼教學與完整百科專頁">
         <a class="seo-guide-link" href="cards-guide.html">36 張牌義完整百科</a>
         <a class="seo-guide-link" href="pairings-guide.html">30 組雙牌組合速查</a>
+        <a class="seo-guide-link" href="yes-no-reading.html">雷諾曼是非題占卜</a>
         <a class="seo-guide-link" href="love-reading.html">愛情曖昧占卜攻略</a>
         <a class="seo-guide-link" href="reconcile-reading.html">前任復合占卜攻略</a>
         <a class="seo-guide-link" href="career-reading.html">事業轉工與心靈療癒指南</a>
+        <a class="seo-guide-link" href="lenormand-vs-tarot.html">雷諾曼 vs 塔羅分別</a>
         <a class="seo-guide-link" href="privacy.html">關於神諭室・私隱與免責</a>
       </div>
 
@@ -704,44 +725,44 @@
             <p><strong>3. 網站需要收費或者註冊帳號嗎？</strong><br />完全免費（HKD 0）且免註冊，所有占卜紀錄只儲存於你目前嘅瀏覽器本機內（最多保留 30 筆），唔會上傳個人提問資料。</p>
           </div>
 
-          <h4 class="seo-index-title">全部 36 張小雷諾曼牌快速查閱</h4>
+          <h3 class="seo-index-title">全部 36 張小雷諾曼牌快速查閱</h3>
           <div class="seo-card-index">
-            <button type="button" class="seo-card-jump" data-card-id="1">01 騎士・消息行動</button>
-            <button type="button" class="seo-card-jump" data-card-id="2">02 四葉草・意外好運</button>
-            <button type="button" class="seo-card-jump" data-card-id="3">03 船・遠行探索</button>
-            <button type="button" class="seo-card-jump" data-card-id="4">04 房子・家庭安全感</button>
-            <button type="button" class="seo-card-jump" data-card-id="5">05 樹・健康成長</button>
-            <button type="button" class="seo-card-jump" data-card-id="6">06 雲・迷茫誤會</button>
-            <button type="button" class="seo-card-jump" data-card-id="7">07 蛇・迂迴警覺</button>
-            <button type="button" class="seo-card-jump" data-card-id="8">08 棺材・結束轉化</button>
-            <button type="button" class="seo-card-jump" data-card-id="9">09 花束・禮物讚美</button>
-            <button type="button" class="seo-card-jump" data-card-id="10">10 鐮刀・果斷決斷</button>
-            <button type="button" class="seo-card-jump" data-card-id="11">11 鞭子・爭執熱情</button>
-            <button type="button" class="seo-card-jump" data-card-id="12">12 鳥・溝通對話</button>
-            <button type="button" class="seo-card-jump" data-card-id="13">13 小孩・全新開始</button>
-            <button type="button" class="seo-card-jump" data-card-id="14">14 狐狸・職場精明</button>
-            <button type="button" class="seo-card-jump" data-card-id="15">15 熊・力量財富</button>
-            <button type="button" class="seo-card-jump" data-card-id="16">16 星星・希望靈感</button>
-            <button type="button" class="seo-card-jump" data-card-id="17">17 鸛・改變遷徙</button>
-            <button type="button" class="seo-card-jump" data-card-id="18">18 狗・忠誠朋友</button>
-            <button type="button" class="seo-card-jump" data-card-id="19">19 高塔・機構邊界</button>
-            <button type="button" class="seo-card-jump" data-card-id="20">20 花園・社交人脈</button>
-            <button type="button" class="seo-card-jump" data-card-id="21">21 山・阻礙考驗</button>
-            <button type="button" class="seo-card-jump" data-card-id="22">22 十字路口・方向選擇</button>
-            <button type="button" class="seo-card-jump" data-card-id="23">23 老鼠・細節損耗</button>
-            <button type="button" class="seo-card-jump" data-card-id="24">24 愛心・愛情真心</button>
-            <button type="button" class="seo-card-jump" data-card-id="25">25 戒指・承諾合約</button>
-            <button type="button" class="seo-card-jump" data-card-id="26">26 書・秘密學習</button>
-            <button type="button" class="seo-card-jump" data-card-id="27">27 信件・文件訊息</button>
-            <button type="button" class="seo-card-jump" data-card-id="28">28 男人・關鍵男性</button>
-            <button type="button" class="seo-card-jump" data-card-id="29">29 女人・關鍵女性</button>
-            <button type="button" class="seo-card-jump" data-card-id="30">30 百合・和諧智慧</button>
-            <button type="button" class="seo-card-jump" data-card-id="31">31 太陽・光明成功</button>
-            <button type="button" class="seo-card-jump" data-card-id="32">32 月亮・直覺浪漫</button>
-            <button type="button" class="seo-card-jump" data-card-id="33">33 鑰匙・解決關鍵</button>
-            <button type="button" class="seo-card-jump" data-card-id="34">34 魚・財富流動</button>
-            <button type="button" class="seo-card-jump" data-card-id="35">35 錨・長久穩定</button>
-            <button type="button" class="seo-card-jump" data-card-id="36">36 十字架・考驗信念</button>
+            <a class="seo-card-jump" href="cards/01-rider.html">01 騎士・消息行動</a>
+            <a class="seo-card-jump" href="cards/02-clover.html">02 四葉草・意外好運</a>
+            <a class="seo-card-jump" href="cards/03-ship.html">03 船・遠行探索</a>
+            <a class="seo-card-jump" href="cards/04-house.html">04 房子・家庭安全感</a>
+            <a class="seo-card-jump" href="cards/05-tree.html">05 樹・健康成長</a>
+            <a class="seo-card-jump" href="cards/06-clouds.html">06 雲・迷茫誤會</a>
+            <a class="seo-card-jump" href="cards/07-snake.html">07 蛇・迂迴警覺</a>
+            <a class="seo-card-jump" href="cards/08-coffin.html">08 棺材・結束轉化</a>
+            <a class="seo-card-jump" href="cards/09-bouquet.html">09 花束・禮物讚美</a>
+            <a class="seo-card-jump" href="cards/10-scythe.html">10 鐮刀・果斷決斷</a>
+            <a class="seo-card-jump" href="cards/11-whip.html">11 鞭子・爭執熱情</a>
+            <a class="seo-card-jump" href="cards/12-birds.html">12 鳥・溝通對話</a>
+            <a class="seo-card-jump" href="cards/13-child.html">13 小孩・全新開始</a>
+            <a class="seo-card-jump" href="cards/14-fox.html">14 狐狸・職場精明</a>
+            <a class="seo-card-jump" href="cards/15-bear.html">15 熊・力量財富</a>
+            <a class="seo-card-jump" href="cards/16-stars.html">16 星星・希望靈感</a>
+            <a class="seo-card-jump" href="cards/17-stork.html">17 鸛・改變遷徙</a>
+            <a class="seo-card-jump" href="cards/18-dog.html">18 狗・忠誠朋友</a>
+            <a class="seo-card-jump" href="cards/19-tower.html">19 高塔・機構邊界</a>
+            <a class="seo-card-jump" href="cards/20-garden.html">20 花園・社交人脈</a>
+            <a class="seo-card-jump" href="cards/21-mountain.html">21 山・阻礙考驗</a>
+            <a class="seo-card-jump" href="cards/22-crossroads.html">22 十字路口・方向選擇</a>
+            <a class="seo-card-jump" href="cards/23-mice.html">23 老鼠・細節損耗</a>
+            <a class="seo-card-jump" href="cards/24-heart.html">24 愛心・愛情真心</a>
+            <a class="seo-card-jump" href="cards/25-ring.html">25 戒指・承諾合約</a>
+            <a class="seo-card-jump" href="cards/26-book.html">26 書・秘密學習</a>
+            <a class="seo-card-jump" href="cards/27-letter.html">27 信件・文件訊息</a>
+            <a class="seo-card-jump" href="cards/28-gentleman.html">28 男人・關鍵男性</a>
+            <a class="seo-card-jump" href="cards/29-lady.html">29 女人・關鍵女性</a>
+            <a class="seo-card-jump" href="cards/30-lilies.html">30 百合・和諧智慧</a>
+            <a class="seo-card-jump" href="cards/31-sun.html">31 太陽・光明成功</a>
+            <a class="seo-card-jump" href="cards/32-moon.html">32 月亮・直覺浪漫</a>
+            <a class="seo-card-jump" href="cards/33-key.html">33 鑰匙・解決關鍵</a>
+            <a class="seo-card-jump" href="cards/34-fish.html">34 魚・財富流動</a>
+            <a class="seo-card-jump" href="cards/35-anchor.html">35 錨・長久穩定</a>
+            <a class="seo-card-jump" href="cards/36-cross.html">36 十字架・考驗信念</a>
           </div>
         </div>
       </details>
@@ -753,9 +774,11 @@
       <a href="./">免費雷諾曼占卜</a>
       <a href="cards-guide.html">36 張牌義百科</a>
       <a href="pairings-guide.html">30 組雙牌速查</a>
+      <a href="yes-no-reading.html">雷諾曼是非題</a>
       <a href="love-reading.html">愛情占卜攻略</a>
       <a href="reconcile-reading.html">復合占卜攻略</a>
       <a href="career-reading.html">事業療癒指南</a>
+      <a href="lenormand-vs-tarot.html">雷諾曼 vs 塔羅</a>
       <a href="privacy.html">關於・私隱政策與免責聲明</a>
     </nav>
     <p>© 2026 PETIT LENORMAND · 傳統 36 張小雷諾曼占卡・心靈療癒 Healing・人生方向・事業感情預測</p>
